@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Money in and out of one Solana wallet by hour and token, with a clock to one destination, from Birdeye Data.">
+    <title>Wallet Flow · Birdeye Data</title>
+    <link rel="icon" href="assets/logos/Birdeye_Data_Logomark_Light.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/tokens/tokens.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data">
+          <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="birdeye data">
+        </a>
+        <div class="product-title"><span>Wallet</span><strong>Flow</strong></div>
+        <div class="snapshot-state" id="pageState" role="status">Loading</div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Wallet flow</p>
+          <h1 id="pageTitle">Wallet flow</h1>
+          <p class="intro-copy" id="pageLede">Transfers in and out of one Solana wallet, by hour and token, from Birdeye Data.</p>
+        </div>
+        <div class="source-lockup">
+          <span>Wallet</span><b id="lockWallet">–</b>
+          <span>Birdeye label</span><b id="lockLabel">–</b>
+          <span>Window</span><b id="lockWindow">–</b>
+          <span>Counted</span><b id="lockCoverage">–</b>
+        </div>
+      </section>
+
+      <section class="panel input-panel" aria-label="Wallet to read">
+        <form class="input-form" id="flowForm" novalidate>
+          <div class="input-main">
+            <label class="text-field">
+              <span><b>Wallet</b> · one Solana address</span>
+              <input id="walletInput" type="text" spellcheck="false" autocomplete="off" placeholder="Solana wallet address">
+            </label>
+            <div class="input-row">
+              <label class="select-field"><span>Direction</span><select id="directionSelect"></select></label>
+              <label class="text-field"><span>Token (optional) · mint or SOL</span><input id="tokenInput" type="text" spellcheck="false" autocomplete="off" placeholder="Every token"></label>
+              <label class="text-field"><span>Window (hours, 1–2160)</span><input id="hoursInput" type="number" min="1" max="2160" step="1"></label>
+            </div>
+            <div class="input-row">
+              <label class="text-field"><span>Clock destination (optional) · address or label, e.g. Kraken</span><input id="destinationInput" type="text" spellcheck="false" autocomplete="off" placeholder="No clock"></label>
+              <label class="text-field"><span>Batch gap (hours)</span><input id="gapInput" type="number" min="1" max="720" step="1"></label>
+              <label class="text-field"><span>Own entity (optional)</span><input id="excludeInput" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. Binance"></label>
+            </div>
+          </div>
+          <div class="input-side">
+            <label class="select-field"><span>Preset</span><select id="presetSelect"></select></label>
+            <label class="text-field"><span>Page title</span><input id="titleInput" type="text" maxlength="80" autocomplete="off" placeholder="Optional"></label>
+            <div class="input-actions">
+              <button class="button primary" id="loadButton" type="submit">Load flow</button>
+              <button class="button secondary" id="refreshButton" type="button">Refresh numbers</button>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <p class="form-note" id="formNote" role="status"></p>
+        </form>
+      </section>
+
+      <p class="coverage-note" id="coverageNote" hidden></p>
+
+      <section class="metric-grid" id="metricGrid" aria-label="Totals">
+        <div class="metric-skeleton"></div><div class="metric-skeleton"></div><div class="metric-skeleton"></div><div class="metric-skeleton"></div>
+      </section>
+
+      <section class="panel clock-panel" id="clockPanel" aria-labelledby="clockTitle" hidden>
+        <div class="panel-head">
+          <div>
+            <h2 id="clockTitle">Clock</h2>
+            <p id="clockLine"></p>
+          </div>
+          <span class="status-label" id="clockStatus"></span>
+        </div>
+        <div class="clock-grid" id="clockGrid"></div>
+        <div class="table-wrap">
+          <table class="compact-table" id="batchTable">
+            <thead><tr><th>Batch</th><th>Started</th><th class="numeric">Transfers</th><th class="numeric">Amount</th><th class="numeric">USD at transfer</th><th class="numeric">Gap</th><th>To</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="chartTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="chartTitle">Transfers by hour</h2>
+            <p id="chartLine">Count of transfers in each bucket.</p>
+          </div>
+          <div class="legend" id="chartLegend"></div>
+        </div>
+        <div class="chart" id="chart"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="tokensTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="tokensTitle">By token</h2>
+            <p>USD is each transfer's value at the time it moved.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="tokenTable">
+            <thead><tr><th>Token</th><th class="numeric">Out</th><th class="numeric">Amount out</th><th class="numeric">USD out</th><th class="numeric">In</th><th class="numeric">Amount in</th><th class="numeric">USD in</th><th class="numeric">Share</th><th class="numeric">Last</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="empty-state" id="tokensEmpty" hidden><strong>No transfers in this window.</strong><span>Try a longer window, the other direction, or no token filter.</span></div>
+        </div>
+      </section>
+
+      <div class="two-col">
+        <section class="panel" aria-labelledby="largestTitle">
+          <div class="panel-head"><div><h2 id="largestTitle">Largest transfers</h2><p>The ten biggest by USD in the window.</p></div></div>
+          <div class="table-wrap">
+            <table class="compact-table" id="largestTable">
+              <thead><tr><th>Time</th><th>Token</th><th class="numeric">USD</th><th>Counterparty</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="partiesTitle">
+          <div class="panel-head"><div><h2 id="partiesTitle">Top counterparties</h2><p id="partiesLine">Labels from Birdeye Wallet Identity.</p></div></div>
+          <div class="table-wrap">
+            <table class="compact-table" id="partiesTable">
+              <thead><tr><th>Counterparty</th><th>Flow</th><th class="numeric">Transfers</th><th class="numeric">USD</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <details class="method-panel">
+        <summary>Method, coverage and limits</summary>
+        <div class="method-grid">
+          <div><span>Transfers</span><p>Birdeye's wallet transfer endpoint, one row per transfer, filtered by direction. It ignores paging, so the window is read in slices and a slice that comes back full (100 rows) is cut smaller until each read fits.</p></div>
+          <div><span>Coverage</span><p>Reads go newest first within a call budget. If the budget runs out or Birdeye stops answering, the page counts only the newest part of the window and says from when.</p></div>
+          <div><span>Clock</span><p>Transfers out to the destination (an address, or any address whose Birdeye label or entity contains the text) grouped into batches when they land closer than the batch gap. Waiting balance: the wallet's latest balance of that token.</p></div>
+          <div><span>Limits</span><p>Solana only. USD is the value at transfer time; rows Birdeye cannot price count as zero USD. Labels cover the 200 largest counterparties. A second with more than 100 transfers cannot be read in full.</p></div>
+        </div>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <span>Labels are Birdeye Wallet Identity's, not proof of who controls a wallet. A deposit to an exchange is not a sale.</span>
+      <a href="https://data.birdeye.so/docs/getting-started" target="_blank" rel="noreferrer">Birdeye Data docs</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

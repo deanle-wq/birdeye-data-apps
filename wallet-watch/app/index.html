@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Birdeye Data app</title>
+  <link rel="stylesheet" href="shell.css">
+</head>
+<body>
+  <header class="shell-head">
+    <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">birdeye <b>data</b></a>
+    <div class="titles"><h1 id="appName">Loading…</h1><p id="appTagline"></p></div>
+  </header>
+  <form id="sharedInput" class="shared" hidden>
+    <label for="sharedValue" id="sharedLabel"></label>
+    <input id="sharedValue" autocomplete="off" spellcheck="false">
+    <button type="submit">Open in every tab</button>
+  </form>
+  <p id="sharedNote" class="shared-note" hidden></p>
+  <nav id="tabs" class="tabs" role="tablist" aria-label="App sections"></nav>
+  <p id="tabSummary" class="summary"></p>
+  <main><iframe id="frame" title="App section"></iframe></main>
+  <script src="shell.js"></script>
+</body>
+</html>

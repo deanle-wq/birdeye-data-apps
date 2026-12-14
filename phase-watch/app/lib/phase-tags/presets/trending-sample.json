@@ -1,0 +1,23 @@
+{
+  "id": "trending-sample",
+  "label": "Trending sample: BAWSAQ, CLAUDIA, TROLL",
+  "description": "Three trending Solana tokens from a saved trending board: one dumping, one running, one older than 90 days (tagged without odds).",
+  "inputs": {
+    "chain": "solana",
+    "tokens": [
+      {
+        "address": "4La95NEVJdYK9kr375SfKPXnLA8ef8GtsjfVfW27pump",
+        "label": "BAWSAQ"
+      },
+      {
+        "address": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+        "label": "CLAUDIA"
+      },
+      {
+        "address": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+        "label": "TROLL"
+      }
+    ],
+    "alert_hours": 48
+  }
+}

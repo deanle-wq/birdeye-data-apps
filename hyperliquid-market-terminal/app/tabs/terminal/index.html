@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Perpetual futures intelligence on Hyperliquid, powered by Birdeye Data."
+    />
+    <title>Perps Intelligence | Birdeye Data</title>
+    <link
+      rel="preload"
+      href="assets/fonts/geist/Geist-VariableFont_wght.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/geist-mono/GeistMono-VariableFont_wght.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/icons/phosphor/regular/Phosphor.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="stylesheet"
+      href="assets/icons/phosphor/regular/style.css?v=2.1.1"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-nav">
+        <a
+          class="brand-link"
+          href="https://birdeye.so/data-api"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Birdeye Data API"
+        >
+          <img
+            src="assets/logos/birdeye-data.svg"
+            alt="birdeye data"
+            width="934"
+            height="151"
+          />
+        </a>
+        <nav aria-label="Dashboard sections">
+          <a href="#risk">Liquidations</a>
+          <a href="#positions">Positions</a>
+          <a href="#traders">Traders</a>
+          <a href="#wallet">Wallet</a>
+        </nav>
+        <div class="nav-actions">
+          <span class="source-status" id="sourceStatus"
+            ><i></i><span>Loading market</span></span
+          >
+        </div>
+      </header>
+
+      <form class="market-bar" id="marketForm" aria-label="Choose a market">
+        <label for="presetSelect">Preset</label>
+        <select id="presetSelect" aria-label="Preset market"></select>
+        <label for="marketInput">or any market</label>
+        <input
+          id="marketInput"
+          list="marketList"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="BTC, kPEPE, xyz:TSLA"
+        />
+        <datalist id="marketList"></datalist>
+        <button class="secondary-button compact" type="submit">
+          <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          <span>Open</span>
+        </button>
+        <span class="form-error" id="marketError" role="alert"></span>
+      </form>
+
+      <main>
+        <section class="hero" aria-labelledby="pageTitle">
+          <div class="market-panel">
+            <div class="market-header">
+              <div class="asset-identity">
+                <span class="asset-mark" aria-hidden="true">
+                  <img id="assetLogo" alt="" hidden />
+                  <span id="assetFallback">·</span>
+                </span>
+                <div>
+                  <span class="venue-label">Hyperliquid perpetuals</span>
+                  <h1 id="pageTitle">Perps intelligence</h1>
+                  <p id="heroDescription">Loading market…</p>
+                </div>
+              </div>
+              <div class="hero-price">
+                <span>Mark price</span>
+                <strong id="heroPrice">–</strong>
+                <small id="marketName">–</small>
+              </div>
+            </div>
+            <div class="metric-grid" id="metricGrid" aria-live="polite"></div>
+            <div class="snapshot-line">
+              <span id="snapshotTime">Snapshot time unavailable</span>
+              <span id="refreshState">Snapshot mode</span>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="dashboard-section"
+          id="risk"
+          aria-labelledby="riskTitle"
+        >
+          <div class="section-head">
+            <div>
+              <h2 id="riskTitle">Liquidation pressure</h2>
+              <p id="riskMethod">Loading methodology.</p>
+            </div>
+            <div class="section-actions">
+              <a
+                class="endpoint-link"
+                href="https://docs.birdeye.so/reference/get-perps-v1-token-liquidation_map"
+                target="_blank"
+                rel="noreferrer"
+                ><span>Liquidation Map API</span
+                ><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a
+              >
+              <div
+                class="segmented"
+                role="group"
+                aria-label="Liquidation intensity mode"
+              >
+                <button
+                  type="button"
+                  class="active"
+                  data-map-mode="bucket"
+                  aria-pressed="true"
+                >
+                  Bucket
+                </button>
+                <button
+                  type="button"
+                  data-map-mode="cumulative"
+                  aria-pressed="false"
+                >
+                  Cumulative
+                </button>
+              </div>
+              <div
+                class="segmented"
+                role="group"
+                aria-label="Historical chart range"
+              >
+                <button
+                  type="button"
+                  data-chart-range="6h"
+                  aria-pressed="false"
+                >
+                  6H
+                </button>
+                <button
+                  type="button"
+                  class="active"
+                  data-chart-range="24h"
+                  aria-pressed="true"
+                >
+                  24H
+                </button>
+              </div>
+              <button class="secondary-button" id="chartRefresh" type="button">
+                <i class="ph ph-arrows-clockwise" aria-hidden="true"></i>
+                <span>Refresh chart</span>
+              </button>
+              <button
+                class="secondary-button"
+                id="refreshButton"
+                type="button"
+              >
+                <i class="ph ph-arrows-clockwise" aria-hidden="true"></i>
+                <span id="refreshButtonLabel">Refresh market data</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="risk-layout">
+            <div class="chart-panel">
+              <div class="chart-meta">
+                <span id="chartStatus">Connecting live 5m chart</span>
+                <span>PRICE / POTENTIAL LIQUIDATION</span>
+              </div>
+              <div class="chart-canvas-wrap" id="chartCanvasWrap">
+                <canvas
+                  id="marketChart"
+                  class="market-chart"
+                  width="960"
+                  height="520"
+                  role="img"
+                  aria-label="Five minute candlestick chart over a potential liquidation heatmap"
+                ></canvas>
+                <div
+                  class="chart-price-zoom-handle"
+                  id="chartPriceZoomHandle"
+                  role="slider"
+                  tabindex="0"
+                  aria-label="Vertical price zoom"
+                  aria-orientation="vertical"
+                  aria-valuemin="1"
+                  aria-valuemax="12"
+                  aria-valuenow="1"
+                  aria-valuetext="1x vertical zoom"
+                  title="Drag up to zoom in. Drag down to zoom out."
+                ></div>
+                <div
+                  class="chart-tooltip"
+                  id="chartTooltip"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></div>
+              </div>
+              <div class="chart-navigator" id="chartNavigator">
+                <div class="chart-navigator-head">
+                  <span class="chart-navigator-title">
+                    <i class="ph ph-magnifying-glass-plus" aria-hidden="true"></i>
+                    Time window
+                  </span>
+                  <strong id="chartWindowLabel">Full 24H</strong>
+                  <button id="chartZoomReset" type="button" disabled>
+                    <i class="ph ph-arrows-out-line-horizontal" aria-hidden="true"></i>
+                    Reset
+                  </button>
+                </div>
+                <div class="chart-navigator-track" id="chartNavigatorTrack">
+                  <canvas
+                    id="chartNavigatorCanvas"
+                    class="chart-navigator-canvas"
+                    width="960"
+                    height="48"
+                    role="img"
+                    aria-label="Overview of the selected chart range"
+                  ></canvas>
+                  <div
+                    class="chart-navigator-selection is-full"
+                    id="chartNavigatorSelection"
+                    title="Drag to move the selected time window"
+                  ></div>
+                  <input
+                    class="chart-navigator-range chart-navigator-range-start"
+                    id="chartZoomStart"
+                    type="range"
+                    min="0"
+                    max="1000"
+                    value="0"
+                    aria-label="Start of visible time window"
+                  />
+                  <input
+                    class="chart-navigator-range chart-navigator-range-end"
+                    id="chartZoomEnd"
+                    type="range"
+                    min="0"
+                    max="1000"
+                    value="1000"
+                    aria-label="End of visible time window"
+                  />
+                </div>
+                <div class="chart-navigator-axis" aria-hidden="true">
+                  <span id="chartWindowStart">-</span>
+                  <span>Drag handles to zoom. Drag selection to pan.</span>
+                  <span id="chartWindowEnd">-</span>
+                </div>
+              </div>
+              <p class="chart-cursor" id="chartCursor" aria-live="polite">
+                Move across the chart to inspect a 5m candle. Drag the right
+                price scale vertically to zoom.
+              </p>
+              <div class="legend" aria-label="Chart legend">
+                <span><i class="low-swatch"></i>Low intensity</span>
+                <span><i class="high-swatch"></i>High intensity</span>
+                <span><i class="up-swatch"></i>Up candle</span>
+                <span><i class="down-swatch"></i>Down candle</span>
+              </div>
+            </div>
+            <div class="risk-rail">
+              <div class="rail-block">
+                <span class="rail-label">Current mapped exposure</span>
+                <strong id="mapTotal">N/A</strong>
+                <p id="mapCoverage">Snapshot coverage unavailable</p>
+              </div>
+              <div class="rail-block split-values">
+                <div>
+                  <span>Long side</span
+                  ><strong class="positive" id="longMap">N/A</strong>
+                </div>
+                <div>
+                  <span>Short side</span
+                  ><strong class="negative" id="shortMap">N/A</strong>
+                </div>
+              </div>
+              <div class="rail-block pressure-bars" id="pressureBars"></div>
+              <div class="rail-block liquidation-feed-block">
+                <div class="feed-head">
+                  <span class="rail-label">New liquidations</span>
+                  <strong>5M watch</strong>
+                </div>
+                <p>
+                  Positions that left the 50 largest between two 5-minute
+                  reads: closed, liquidated, or no longer in the top 50.
+                </p>
+                <div class="liquidation-feed" id="recentLiqsFeed"></div>
+              </div>
+              <div class="rail-block liquidation-feed-block">
+                <div class="feed-head">
+                  <span class="rail-label">Bulk orders (&gt;$100K)</span>
+                  <strong>Live watch</strong>
+                </div>
+                <p>Positions over $100K among the 50 largest, at the current mark.</p>
+                <div class="liquidation-feed" id="bulkOrdersFeed"></div>
+              </div>
+              <div class="rail-block">
+                <span class="rail-label">Peak price cluster</span>
+                <strong id="peakBucket">N/A</strong>
+                <p id="peakValue">No liquidation cluster</p>
+              </div>
+              <div class="timeframe-grid" id="liquidationFrames"></div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="dashboard-section"
+          id="positions"
+          aria-labelledby="positionsTitle"
+        >
+          <div class="section-head">
+            <div>
+              <h2 id="positionsTitle">Open position tape</h2>
+              <p>
+                The 50 largest open positions in this market by position value
+                (Birdeye Data, sorted by value). Sort and filter work within
+                these 50. Numeric columns use Hyperliquid mark values.
+              </p>
+            </div>
+            <div class="table-controls">
+              <a
+                class="endpoint-link"
+                href="https://docs.birdeye.so/reference/get-perps-v1-token-open_positions"
+                target="_blank"
+                rel="noreferrer"
+                ><span>Open Positions API</span
+                ><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a
+              >
+              <div class="filter-control">
+                <label for="sideFilter">Side</label>
+                <div class="select-control">
+                  <select id="sideFilter">
+                    <option value="all">All positions</option>
+                    <option value="long">Long only</option>
+                    <option value="short">Short only</option>
+                  </select>
+                  <i class="ph ph-caret-down" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="filter-control">
+                <label for="sortBy">Sort</label>
+                <div class="select-control">
+                  <select id="sortBy">
+                    <option value="notional" selected>Position value</option>
+                    <option value="pnl">Unrealized PnL</option>
+                    <option value="leverage">Leverage</option>
+                    <option value="newest">Newest</option>
+                  </select>
+                  <i class="ph ph-caret-down" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="position-summary" id="positionSummary"></div>
+          <div
+            class="table-wrap"
+            tabindex="0"
+            aria-label="Open positions table"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th>Wallet</th>
+                  <th>Side</th>
+                  <th class="numeric">Size</th>
+                  <th class="numeric">Entry</th>
+                  <th class="numeric">Mark</th>
+                  <th class="numeric">Est. liq</th>
+                  <th class="numeric">Lev.</th>
+                  <th class="numeric">uPnL</th>
+                </tr>
+              </thead>
+              <tbody id="positionsBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="positionCount">0 positions</span>
+            <button class="quiet-button" id="loadMore" type="button">
+              <span>Show more</span>
+              <i class="ph ph-arrow-down" aria-hidden="true"></i>
+            </button>
+          </div>
+        </section>
+
+        <section
+          class="dashboard-section"
+          id="traders"
+          aria-labelledby="tradersTitle"
+        >
+          <div class="section-head">
+            <div>
+              <h2 id="tradersTitle">Top traders leaderboard</h2>
+              <p>Ranked by performance across Hyperliquid perpetual markets.</p>
+            </div>
+            <div class="section-actions">
+              <a
+                class="endpoint-link"
+                href="https://docs.birdeye.so/reference/get-perps-v1-wallet-list"
+                target="_blank"
+                rel="noreferrer"
+                ><span>Wallet List API</span
+                ><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a
+              >
+              <div
+                class="segmented"
+                role="group"
+                aria-label="Trader leaderboard timeframe"
+              >
+                <button type="button" class="active" data-trader-frame="1d" aria-pressed="true">1D</button>
+                <button type="button" data-trader-frame="7d" aria-pressed="false">7D</button>
+                <button type="button" data-trader-frame="30d" aria-pressed="false">30D</button>
+                <button type="button" data-trader-frame="all" aria-pressed="false">All</button>
+              </div>
+            </div>
+          </div>
+          <div class="access-banner compact-banner" id="tradersBanner">
+            <div>
+              <strong id="tradersMode">Snapshot data</strong>
+              <span id="tradersStatus">Point-in-time leaderboard from Birdeye Data.</span>
+            </div>
+          </div>
+          <div class="table-wrap" tabindex="0" aria-label="Top traders table">
+            <table class="traders-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Wallet</th>
+                  <th class="numeric">Equity</th>
+                  <th class="numeric">PnL</th>
+                  <th class="numeric">Win rate</th>
+                  <th class="numeric">ROE</th>
+                  <th class="numeric">Volume</th>
+                  <th class="numeric">Bias</th>
+                </tr>
+              </thead>
+              <tbody id="traderRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="dashboard-section wallet-section"
+          id="wallet"
+          aria-labelledby="walletTitle"
+        >
+          <div class="section-head">
+            <div>
+              <h2 id="walletTitle">Wallet deep dive</h2>
+              <p>
+                Inspect a Hyperliquid account using the dashboard's secure live data feed.
+              </p>
+            </div>
+            <div class="section-actions">
+              <a class="endpoint-link" href="https://docs.birdeye.so/reference/get-perps-v1-wallet-overview" target="_blank" rel="noreferrer"><span>Wallet Overview</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+              <a class="endpoint-link" href="https://docs.birdeye.so/reference/get-perps-v1-wallet-open_positions" target="_blank" rel="noreferrer"><span>Wallet Positions</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <form class="wallet-form" id="walletForm">
+            <label for="walletInput">Hyperliquid wallet address</label>
+            <div class="wallet-row">
+              <input
+                id="walletInput"
+                type="text"
+                inputmode="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="0x..."
+                aria-describedby="walletHelp"
+              />
+              <button
+                class="primary-button"
+                id="walletButton"
+                type="submit"
+              >
+                <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                <span id="walletButtonLabel">Analyze wallet</span>
+              </button>
+            </div>
+            <span id="walletHelp" class="form-help"
+              >Wallet data is requested securely by the dashboard when you submit an address.</span
+            >
+            <span class="form-error" id="walletError" role="alert"></span>
+          </form>
+          <div class="wallet-results" id="walletResults">
+            <div class="empty-state">
+              <strong>No wallet selected</strong
+              ><span
+                >Enter an address to inspect equity, PnL,
+                exposure, and open positions.</span
+              >
+            </div>
+          </div>
+          <div class="wallet-positions" id="walletPositions" hidden>
+            <h3>Open positions</h3>
+            <div class="table-wrap" tabindex="0" aria-label="Wallet open positions table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Side</th>
+                    <th class="numeric">Size</th>
+                    <th class="numeric">Entry</th>
+                    <th class="numeric">Mark</th>
+                    <th class="numeric">Liq price</th>
+                    <th class="numeric">Lev.</th>
+                    <th class="numeric">ROE</th>
+                    <th class="numeric">PnL</th>
+                    <th class="numeric">Funding</th>
+                  </tr>
+                </thead>
+                <tbody id="walletPositionRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="source-section" aria-labelledby="sourceTitle">
+          <div>
+            <h2 id="sourceTitle">Sources and methodology</h2>
+            <p>
+              Market, positions, and the potential liquidation map come from
+              Birdeye Data. Hyperliquid provides OHLCV. The map is sampled and
+              aligned with candles at 5m resolution.
+            </p>
+          </div>
+          <dl class="source-grid">
+            <div>
+              <dt>Market</dt>
+              <dd id="sourceMarket">N/A</dd>
+            </div>
+            <div>
+              <dt>Provider</dt>
+              <dd>Birdeye Data + Hyperliquid</dd>
+            </div>
+            <div>
+              <dt>Venue</dt>
+              <dd>Hyperliquid</dd>
+            </div>
+            <div>
+              <dt>Coverage</dt>
+              <dd id="sourceCoverage">N/A</dd>
+            </div>
+          </dl>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer"
+          ><img
+            src="assets/logos/birdeye-data.svg"
+            alt="birdeye data"
+            width="934"
+            height="151"
+        /></a>
+        <p>
+          Perpetual market intelligence. Data is informational and not financial
+          advice.
+        </p>
+        <div>
+          <a href="https://docs.birdeye.so" target="_blank" rel="noreferrer"
+            >API docs</a
+          ><a
+            href="https://birdeye.so/data-api"
+            target="_blank"
+            rel="noreferrer"
+            >Build with Birdeye Data</a
+          >
+        </div>
+      </footer>
+    </div>
+    <script src="access.js"></script>
+    <script src="inputs.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>

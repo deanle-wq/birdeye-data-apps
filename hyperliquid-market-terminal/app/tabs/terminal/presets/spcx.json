@@ -1,0 +1,14 @@
+{
+  "id": "spcx",
+  "label": "SpaceX (xyz:SPCX)",
+  "inputs": {
+    "market": "xyz:SPCX"
+  },
+  "display": {
+    "name": "SpaceX",
+    "market": "SPCX / USDC",
+    "description": "SpaceX pre-IPO perpetual (xyz:SPCX) liquidation map on Hyperliquid",
+    "mark": "S",
+    "logo": "assets/logos/markets/spcx.png"
+  }
+}

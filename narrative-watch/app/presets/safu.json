@@ -1,0 +1,82 @@
+{
+  "id": "safu",
+  "label": "SAFU Watch: tokens named after the Binance hack",
+  "inputs": {
+    "themes": [
+      {
+        "id": "safu",
+        "label": "SAFU",
+        "words": [
+          "safu"
+        ],
+        "pattern": "safu"
+      },
+      {
+        "id": "lazarus",
+        "label": "Lazarus",
+        "words": [
+          "lazarus"
+        ],
+        "pattern": "lazarus"
+      },
+      {
+        "id": "tradertraitor",
+        "label": "TraderTraitor",
+        "words": [
+          "trader traitor"
+        ],
+        "pattern": "trader\\s*traitor"
+      },
+      {
+        "id": "north-korea",
+        "label": "North Korea",
+        "words": [
+          "dprk",
+          "north korea",
+          "kim jong",
+          "朝鲜"
+        ],
+        "pattern": "\\bdprk\\b|north\\s*korea|kim\\s*jong|朝鲜"
+      },
+      {
+        "id": "binance-hack",
+        "label": "Binance hack",
+        "words": [
+          "binance hack",
+          "hacked binance",
+          "eip-7702",
+          "币安被黑",
+          "黑客"
+        ],
+        "pattern": "binance\\s*hack|hacked?\\s*binance|eip[\\s-]?7702|币安被黑|黑客"
+      }
+    ],
+    "start": "2026-10-29T20:05:00Z",
+    "baseline_days": 2,
+    "end": "2026-11-03T08:03:19Z",
+    "chains": [
+      "solana",
+      "bsc"
+    ],
+    "search_keywords": [
+      "SAFU",
+      "Funds are SAFU",
+      "Lazarus",
+      "TraderTraitor",
+      "DPRK",
+      "Kim Jong",
+      "Binance hack"
+    ]
+  },
+  "copy": {
+    "title": "SAFU Watch",
+    "headline": "How many hack tokens did the Binance hack spawn?",
+    "topic": "hack tokens",
+    "topic_one": "hack token",
+    "event": "the hack",
+    "event_long": "the first transfer out of Binance (TRM Labs, XRP Ledger)",
+    "marker": "Hack",
+    "disclaimer": "A token named after the hack is not proof that its creator is linked to the hack or to Binance."
+  },
+  "registry": "presets/registries/safu.json"
+}

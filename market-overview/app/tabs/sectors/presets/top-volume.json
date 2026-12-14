@@ -1,0 +1,14 @@
+{
+  "id": "top-volume",
+  "label": "Top 10 by 24h volume · Solana",
+  "inputs": {
+    "chain": "solana",
+    "tokens": [],
+    "top": 10,
+    "protocols": []
+  },
+  "display": {
+    "title": "Top volume · Solana",
+    "note": "The chain's ten tokens with the most 24h USD volume, as the top-volume skill reads them (one /defi/v3/token/list call). Rows whose volume is more than 200x their liquidity, or that have no pool, are flagged and left out of the totals. Change the chain to rank another one."
+  }
+}

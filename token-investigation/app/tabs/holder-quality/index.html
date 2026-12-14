@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Scan any Solana token's holder list for wallets that own .sol domains, and export a shareable certificate. Built on Birdeye Data.">
+    <title>Holder Quality Scan</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">
+          <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data">
+        </a>
+        <span class="product-name">Holder Quality Scan</span>
+        <nav aria-label="Page links">
+          <a href="#certificate">Certificate</a>
+          <a href="https://docs.birdeye.so/reference/post-identity-v1-multiple" target="_blank" rel="noreferrer">API docs</a>
+        </nav>
+        <span class="source-status" id="sourceStatus">
+          <i aria-hidden="true"></i><span id="sourceStatusLabel">Ready</span>
+        </span>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="heroTitle">
+          <img class="hero-watermark" src="assets/logos/Birdeye_Data_Logomark_Light.svg" alt="" aria-hidden="true">
+          <div class="hero-copy">
+            <span class="eyebrow">Solana holder identity scanner</span>
+            <h1 id="heroTitle">Who holds <span id="heroToken">this token</span>, in <em>.sol?</em></h1>
+            <p>Enter a Solana token address. Birdeye maps its holder wallets to owned .sol domains.</p>
+          </div>
+
+          <form class="scan-console" id="scanForm" novalidate>
+            <label class="field-label" for="tokenAddress">Solana token address</label>
+            <div class="address-field">
+              <input id="tokenAddress" name="address" type="text" autocomplete="off" spellcheck="false" placeholder="Paste token CA" aria-describedby="addressHint">
+              <button class="button button-primary scan-button" id="scanButton" type="submit">
+                <span>Scan holders</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="field-hint" id="addressHint">Solana only. Scans run server-side against Birdeye Data.</p>
+
+            <div class="console-options">
+              <div>
+                <label class="field-label" for="presetSelect">Preset</label>
+                <select id="presetSelect" name="preset"></select>
+                <p class="key-state" id="presetNote">Pick a saved token, or paste any token above.</p>
+              </div>
+              <div>
+                <label class="field-label" for="scanLimit">Holder scan depth</label>
+                <select id="scanLimit" name="depth">
+                  <option value="100">Top 100</option>
+                  <option value="200" selected>Top 200</option>
+                  <option value="500">Top 500</option>
+                  <option value="1000">Top 1,000</option>
+                  <option value="5000">Top 5,000</option>
+                  <option value="10000">Maximum 10,000</option>
+                </select>
+                <p class="key-state" id="depthNote">Deeper scans use more Birdeye compute units.</p>
+              </div>
+            </div>
+
+            <div class="console-footer">
+              <span id="consoleNote">Every 100 holders is one holder page and one identity batch.</span>
+              <button class="text-button" id="sampleButton" type="button">View saved sample</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="process-strip" aria-label="Scan method">
+          <div><span>01</span><b>Fetch holder wallets</b></div>
+          <div><span>02</span><b>Resolve wallet identities</b></div>
+          <div><span>03</span><b>Count owned .sol domains</b></div>
+        </section>
+
+        <section class="status-panel" id="statusPanel" aria-live="polite">
+          <div class="status-copy">
+            <span id="statusLabel">Ready to scan</span>
+            <b id="statusMessage">Paste a Solana token address to begin.</b>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+          <span class="progress-number" id="progressNumber">0%</span>
+        </section>
+
+        <section class="results-section" id="results" hidden>
+          <div class="result-hero">
+            <div class="token-identity">
+              <div class="token-mark" id="tokenMark">
+                <img id="tokenLogo" alt="" hidden>
+                <span id="tokenMonogram">SO</span>
+              </div>
+              <div>
+                <span id="tokenName">Solana token</span>
+                <h2 id="tokenSymbol">TOKEN</h2>
+                <button class="copy-address" id="copyAddressButton" type="button">Copy token address</button>
+              </div>
+            </div>
+            <div class="headline-count">
+              <strong id="domainHolderCount">0</strong>
+              <span>.sol holder wallets</span>
+            </div>
+            <button class="button button-primary" id="jumpCertificateButton" type="button">Generate certificate</button>
+          </div>
+
+          <div class="metric-grid">
+            <div><span>Holders scanned</span><b id="holdersScanned">0</b><small id="coverageLabel">Awaiting scan</small></div>
+            <div><span>Named wallet rate</span><b id="namedRate">0%</b><small>Wallets with one or more .sol domains</small></div>
+            <div><span>Domains owned</span><b id="domainsOwned">0</b><small>Across identified holder wallets</small></div>
+            <div><span>Identity coverage</span><b id="identityCoverage">0%</b><small id="identityCoverageNote">Resolved holder wallets</small></div>
+          </div>
+
+          <div class="holder-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>.sol holder directory</h2>
+                <p>Primary domain, wallet address, token balance, and total owned domains.</p>
+              </div>
+              <label class="table-search">
+                <span>Filter results</span>
+                <input id="resultSearch" type="search" placeholder="Search name or wallet">
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>.sol identity</th>
+                    <th>Wallet address</th>
+                    <th class="numeric">Token balance</th>
+                    <th class="numeric">Domains</th>
+                    <th class="action-cell"><span class="sr-only">Open</span></th>
+                  </tr>
+                </thead>
+                <tbody id="holderRows"></tbody>
+              </table>
+              <div class="empty-filter" id="emptyFilter" hidden>No matching .sol holder wallet.</div>
+            </div>
+            <div class="table-footer">
+              <span id="tableCount">0 wallets</span>
+              <span>Wallet links open in Birdeye Wallet Analyzer.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="certificate-section" id="certificate" hidden>
+          <div class="certificate-copy">
+            <span class="eyebrow">Shareable proof</span>
+            <h2>Turn the scan into a certificate.</h2>
+            <p>The card includes the token, identified .sol holder count, scan coverage, and observation time.</p>
+            <div class="certificate-actions">
+              <button class="button button-primary" id="downloadCertificateButton" type="button">Save certificate PNG</button>
+              <button class="button button-secondary" id="copySummaryButton" type="button">Copy summary</button>
+            </div>
+            <small>Certificate language reflects scan coverage. Capped scans are never presented as a complete holder census.</small>
+          </div>
+
+          <article class="certificate-card" id="certificateCard">
+            <pre class="certificate-payload" id="certificatePayload" aria-hidden="true"></pre>
+
+            <div class="certificate-token">
+              <div class="certificate-monogram" id="certificateMonogram">
+                <img id="certificateLogo" alt="" hidden>
+                <span id="certificateMonogramText">SO</span>
+              </div>
+              <div class="certificate-names">
+                <strong id="certificateSymbol">TOKEN</strong>
+                <span id="certificateName">Solana token</span>
+              </div>
+            </div>
+
+            <span class="certificate-address" id="certificateAddress">Token address</span>
+
+            <dl class="certificate-stats">
+              <div>
+                <dt>Holders Scanned</dt>
+                <dd id="certificateScanned">0</dd>
+              </div>
+              <div>
+                <dt>Owned Domains</dt>
+                <dd id="certificateDomains">0</dd>
+              </div>
+              <div>
+                <dt>Coverage</dt>
+                <dd id="certificateCoverage">Pending</dd>
+              </div>
+            </dl>
+
+            <div class="certificate-result">
+              <span>Birdeye Data identified</span>
+              <strong id="certificateCount">0</strong>
+              <b id="certificateCountLabel">.sol holder wallets</b>
+            </div>
+
+            <div class="certificate-brand">
+              <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data">
+              <span>Holder quality scan</span>
+            </div>
+
+            <span class="certificate-timestamp" id="certificateTimestamp">Observation pending</span>
+          </article>
+        </section>
+
+        <section class="method-section">
+          <div>
+            <h2>What the number means</h2>
+            <p>A wallet qualifies when Birdeye identifies it as a wallet and returns at least one owned .sol domain.</p>
+          </div>
+          <div class="method-list">
+            <p><b>Holder source</b><span>Token Holder API, paginated up to 10,000 wallets.</span></p>
+            <p><b>Identity source</b><span>Wallet Identity Multiple, up to 100 wallets per request.</span></p>
+            <p><b>Scope</b><span>Exchanges, protocols, programs, and unknown identities do not count.</span></p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Holder Quality Scan uses Birdeye Data APIs. Research interface, not a holder census beyond the reported coverage.</span>
+        <span>
+          <a href="https://docs.birdeye.so/reference/get-defi-v3-token-holder" target="_blank" rel="noreferrer">Holder API</a>
+          <a href="https://docs.birdeye.so/reference/post-identity-v1-multiple" target="_blank" rel="noreferrer">Identity API</a>
+        </span>
+      </footer>
+    </div>
+
+    <canvas id="certificateCanvas" width="1600" height="900" hidden></canvas>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

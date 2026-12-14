@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" id="metaDescription" content="Every coin launched against one quote token on Solana, sorted into themes, with copies, volume, market cap and holders, live from Birdeye Data.">
+    <title>Pair Watch · Birdeye Data</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2">
+  </head>
+  <body>
+    <a class="skip-link" href="#leaderboard">Skip to the leaderboard</a>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data API">
+          <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data" width="136" height="22">
+        </a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <span class="nav-product" id="navProduct">Pair Watch</span>
+        <span class="live-pill" role="status" aria-live="polite"><i id="statusDot" class="dot" aria-hidden="true"></i><span id="statusText">Loading</span></span>
+        <a class="btn btn-primary" href="https://bds.birdeye.so/auth/sign-up?utm_source=deanlee&utm_medium=tool&utm_campaign=pair-watch&utm_id=diy" target="_blank" rel="noreferrer">Try Birdeye Data for free</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <form class="input-bar" id="inputForm" aria-label="Choose a quote token" novalidate>
+        <label for="presetSelect">Watch</label>
+        <select id="presetSelect"></select>
+        <span class="custom-fields" id="customFields" hidden>
+          <label for="quoteInput">Quote token</label>
+          <input id="quoteInput" placeholder="Solana token address" autocomplete="off" spellcheck="false">
+          <label for="themesInput">Themes</label>
+          <input id="themesInput" placeholder="optional: Frogs=pepe|frog; Dogs=dog" autocomplete="off" spellcheck="false">
+          <label for="searchInput">Search</label>
+          <input id="searchInput" placeholder="optional: pepe, frog" autocomplete="off" spellcheck="false">
+          <label for="movesInput">Moves since (UTC)</label>
+          <input id="movesInput" type="datetime-local">
+        </span>
+        <button class="btn btn-secondary" type="submit">Watch</button>
+        <span class="form-error" id="formError" role="alert"></span>
+        <span class="form-hint" id="capHint" hidden>A new quote token's census reads every market quoted in it, so it starts only when you press Watch. Limits: at most 50,000 markets per census (the busiest first), 6 new censuses an hour per visitor. The census runs in the server's memory while this tab is open; on a serverless deploy a cold server instance starts it over.</span>
+      </form>
+      <div id="startBox" class="banner start-box" role="status" hidden>
+        <span id="startText"></span>
+        <button class="btn btn-primary" id="startBtn" type="button">Start the census</button>
+      </div>
+      <div id="errorBox" class="banner" role="alert"></div>
+      <div id="censusBox" class="banner banner-info" role="status" aria-live="polite"></div>
+
+      <!-- ===== HERO ===== -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <h1 id="heroTitle"><span class="h1-pre"><span id="heroPre">Every coin paired with</span><span class="info-wrap"><button class="info" type="button" aria-expanded="false" aria-controls="heroInfo" aria-label="About this board">i</button><span class="info-pop" id="heroInfo" role="note" hidden></span></span></span> <span class="h1-big" id="heroBig">…</span></h1>
+        <section class="kpi-grid kpi-grid-5" id="kpis" aria-label="Launch numbers"></section>
+      </section>
+
+      <!-- ===== THEMES ===== -->
+      <section class="section" id="categories" aria-labelledby="catTitle">
+        <div class="section-head">
+          <div>
+            <span class="kicker"><i aria-hidden="true"></i>Themes</span>
+            <h2 id="catTitle">What the coins are named after<span class="info-wrap"><button class="info" type="button" aria-expanded="false" aria-controls="catNote" aria-label="How themes are assigned">i</button><span class="info-pop" id="catNote" role="note" hidden></span></span></h2>
+          </div>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </section>
+
+      <!-- ===== CLONES ===== -->
+      <section class="section" id="clones" aria-labelledby="cloneTitle">
+        <div class="section-head">
+          <div>
+            <span class="kicker"><i aria-hidden="true"></i>Copies</span>
+            <h2 id="cloneTitle">One name, many coins<span class="info-wrap"><button class="info" type="button" aria-expanded="false" aria-controls="cloneNote" aria-label="How copies are grouped">i</button><span class="info-pop" id="cloneNote" role="note" hidden></span></span></h2>
+            <p id="cloneLede">The same name launched again and again. The first launch is rarely the one that trades.</p>
+          </div>
+        </div>
+        <div class="revived-list" id="cloneGrid"></div>
+      </section>
+
+      <!-- ===== LEADERBOARD ===== -->
+      <section class="section" id="leaderboard" aria-labelledby="lbTitle">
+        <div class="section-head">
+          <div>
+            <span class="kicker"><i aria-hidden="true"></i>Leaderboard</span>
+            <h2 id="lbTitle"><span id="lbTitleText">Every coin</span><span class="info-wrap"><button class="info" type="button" aria-expanded="false" aria-controls="lbNote" aria-label="About the leaderboard">i</button><span class="info-pop" id="lbNote" role="note" hidden></span></span></h2>
+          </div>
+          <div class="platform-chips" id="lbChips" aria-label="Leaderboard facts"></div>
+        </div>
+        <div class="panel panel-flush">
+          <div class="lb-tabs" id="lbCats" role="tablist" aria-label="Theme"></div>
+          <div class="lb-bar">
+            <div class="lb-tools">
+              <div class="seg" id="lbSort" role="group" aria-label="Order the leaderboard"></div>
+              <form class="lb-search" id="lbSearch" role="search" autocomplete="off">
+                <input id="lbQuery" type="search" spellcheck="false" placeholder="Search name, ticker or address" aria-label="Search coins">
+                <button class="btn btn-secondary btn-sm" id="lbSearchBtn" type="submit">Search</button>
+              </form>
+              <span class="filter-chip" id="lbFilter" hidden></span>
+            </div>
+            <div class="pager" id="lbPagerTop" aria-label="Leaderboard pages"></div>
+          </div>
+          <div class="table-wrap" tabindex="0" aria-label="Coin leaderboard, scrollable">
+            <table id="lbTable" aria-busy="false">
+              <thead><tr>
+                <th scope="col">#</th><th scope="col">Coin</th><th scope="col" class="col-theme">Theme</th><th scope="col" id="lbTimeHead">Launched (UTC)</th>
+                <th class="right" scope="col">24h volume</th><th class="right" scope="col">Liquidity</th><th class="right" scope="col">Market cap</th>
+                <th class="right" scope="col">Holders</th><th class="right" scope="col">24h</th><th scope="col">Status</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="lb-bar lb-bar-foot">
+            <span class="lb-status" id="lbStatus" role="status" aria-live="polite"></span>
+            <div class="pager" id="lbPager" aria-label="Leaderboard pages"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MOVES (inputs with baselines only) ===== -->
+      <section class="section" id="moves" aria-labelledby="movesTitle" hidden>
+        <div class="section-head">
+          <div>
+            <span class="kicker"><i aria-hidden="true"></i>Moves</span>
+            <h2 id="movesTitle"><span id="movesTitleText">Moves, split by base asset</span><span class="info-wrap"><button class="info" type="button" aria-expanded="false" aria-controls="movesNote" aria-label="How the moves are split">i</button><span class="info-pop" id="movesNote" role="note" hidden></span></span></h2>
+          </div>
+          <div class="platform-chips" id="moveChips" aria-label="Moves facts"></div>
+        </div>
+        <div class="panel panel-flush">
+          <div class="lb-bar">
+            <div class="seg" id="moveSeg" role="group" aria-label="Measure moves from"></div>
+            <span class="lb-status" id="moveStatus" role="status" aria-live="polite"></span>
+          </div>
+          <div class="table-wrap" tabindex="0" aria-label="Moves of the most traded coins, scrollable">
+            <table id="moveTable">
+              <thead><tr>
+                <th scope="col">#</th><th scope="col">Coin</th><th scope="col">Launched (UTC)</th>
+                <th class="right" scope="col">24h volume</th><th class="right" scope="col">Market cap</th>
+                <th class="right" scope="col" id="moveHead">Move</th><th class="right" scope="col" id="moveQuoteHead">From the quote token</th><th class="right" scope="col">From the coin</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== LAUNCHES ===== -->
+      <section class="section" id="launches" aria-labelledby="launchTitle">
+        <div class="section-head">
+          <div>
+            <span class="kicker"><i aria-hidden="true"></i>Launches</span>
+            <h2 id="launchTitle"><span id="launchTitleText">New coins per hour</span><span class="info-wrap"><button class="info" type="button" aria-expanded="false" aria-controls="launchNote" aria-label="About this chart">i</button><span class="info-pop" id="launchNote" role="note" hidden></span></span></h2>
+          </div>
+          <div class="seg" id="rangeSeg" role="group" aria-label="Chart range"></div>
+        </div>
+        <div class="panel chart-panel">
+          <div class="chart" id="chart" role="img" aria-label="New paired coins per hour"></div>
+          <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+          <details class="table-view">
+            <summary>Show the numbers as a table</summary>
+            <div class="table-wrap table-wrap-short" tabindex="0" aria-label="Launch counts, scrollable">
+              <table class="table-compact" id="binTable">
+                <thead><tr><th scope="col">Time (UTC)</th><th class="right" scope="col">New coins</th><th scope="col">Most traded of them</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <span>Built to showcase <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data</a>: token markets, prices, holders and volume across Solana and 20+ chains. <span id="footerNote">A coin's name says nothing about who made it or why. Not financial advice.</span></span>
+      <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data API ↗</a>
+    </footer>
+
+    <script src="access.js"></script>
+    <script src="inputs.js?v=1"></script>
+    <script src="app.js?v=1"></script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Every token a Solana dev wallet created on pump.fun and how each one ended, with Birdeye Data.">
+    <title>Dev Wallet · Birdeye Data</title>
+    <link rel="icon" href="assets/logos/Birdeye_Data_Logomark_Light.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/tokens/tokens.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data">
+          <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="birdeye data">
+        </a>
+        <div class="product-title"><span>Wallet</span><strong>Dev wallet</strong></div>
+        <div class="snapshot-state" id="pageState" role="status">Loading</div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Dev wallet</p>
+          <h1 id="pageTitle">Dev wallet</h1>
+          <p class="intro-copy" id="pageLede">Every token a Solana wallet created on pump.fun and other Solana launchpads, and how each one ended.</p>
+        </div>
+        <div class="source-lockup">
+          <span>Dev wallet</span><b id="lockWallet">–</b>
+          <span>Active</span><b id="lockActive">–</b>
+          <span>Created-token list</span><b>pump.fun public API</b>
+          <span>Live market</span><b>Birdeye Data</b>
+        </div>
+      </section>
+
+      <section class="panel input-panel" aria-label="Dev wallet to read">
+        <form class="input-form" id="devForm" novalidate>
+          <div class="input-main">
+            <label class="text-field">
+              <span><b>Dev wallet</b> · one Solana creator address (pump.fun and other Solana launchpads)</span>
+              <input id="walletInput" type="text" spellcheck="false" autocomplete="off" placeholder="Solana wallet address">
+            </label>
+            <div class="input-row">
+              <label class="text-field"><span>Live check on Birdeye (top tokens, 0–250)</span><input id="checkInput" type="number" min="0" max="250" step="1"></label>
+              <label class="text-field"><span>Still trading at liquidity of at least (USD)</span><input id="liquidityInput" type="number" min="0" step="100"></label>
+            </div>
+          </div>
+          <div class="input-side">
+            <label class="select-field"><span>Preset</span><select id="presetSelect"></select></label>
+            <label class="text-field"><span>Page title</span><input id="titleInput" type="text" maxlength="80" autocomplete="off" placeholder="Optional"></label>
+            <div class="input-actions">
+              <button class="button primary" id="loadButton" type="submit">Load tokens</button>
+              <button class="button secondary" id="refreshButton" type="button">Refresh numbers</button>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <p class="form-note" id="formNote" role="status">One dev wallet at a time: of a pasted list, the first is read. The created-token list comes from pump.fun's public API, which this tab requires.</p>
+        </form>
+      </section>
+
+      <p class="coverage-note" id="coverageNote" hidden></p>
+
+      <section class="metric-grid" id="metricGrid" aria-label="Totals">
+        <div class="metric-skeleton"></div><div class="metric-skeleton"></div><div class="metric-skeleton"></div><div class="metric-skeleton"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="tickersTitle" id="tickersPanel" hidden>
+        <div class="panel-head"><div><h2 id="tickersTitle">Reused tickers</h2><p>Tickers the wallet launched more than once, among the listed tokens.</p></div><div class="chips" id="launchpadChips"></div></div>
+        <div class="chips pad" id="tickerChips"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="tokensTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="tokensTitle">Created tokens</h2>
+            <p id="tokensLine">Still trading first (by Birdeye market cap), then the rest by pump.fun market cap.</p>
+          </div>
+          <div class="toolbar">
+            <label class="search-field"><span>Search</span><input id="searchInput" type="search" placeholder="Symbol, name or mint" autocomplete="off"></label>
+            <label class="select-field"><span>Show</span>
+              <select id="filterSelect">
+                <option value="all">All listed</option>
+                <option value="trading">Still trading</option>
+                <option value="faded">Checked, faded</option>
+                <option value="graduated">Graduated</option>
+                <option value="curve">Not graduated</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="tokenTable">
+            <thead><tr><th>Token</th><th>Launchpad</th><th>Created</th><th>Launch</th><th class="numeric">Liquidity</th><th class="numeric">Market cap</th><th class="numeric">pump.fun cap</th><th class="numeric">Last trade</th><th>Now</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="empty-state" id="tableEmpty" hidden><strong id="emptyTitle">No tokens.</strong><span id="emptyText"></span></div>
+        </div>
+      </section>
+
+      <details class="method-panel">
+        <summary>Method, coverage and limits</summary>
+        <div class="method-grid">
+          <div><span>Created list</span><p>pump.fun's public API lists the tokens a wallet created (pump.fun, Meteora DBC, Raydium LaunchLab and a few made outside a launchpad). It returns the total count but lists only the 250 largest by market cap; the rest sit below the smallest listed one. Birdeye has no created-by list, so this part needs pump.fun.</p></div>
+          <div><span>Live check</span><p>The largest tokens by pump.fun market cap are re-checked on Birdeye's token market data (liquidity, market cap). A checked token with liquidity at or above the threshold is still trading; below it, faded.</p></div>
+          <div><span>Launch</span><p>Graduated means pump.fun marks the token's bonding curve complete (it moved to a pool). Not graduated tokens stayed on the curve.</p></div>
+          <div><span>Limits</span><p>Solana only. Tokens past the live-check count show pump.fun's last market cap and no outcome. This page records on-chain facts; it asserts no intent.</p></div>
+        </div>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <span>Created-token list: pump.fun public API. Market data: Birdeye Data. Not proof of who controls a wallet.</span>
+      <a href="https://data.birdeye.so/docs/getting-started" target="_blank" rel="noreferrer">Birdeye Data docs</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

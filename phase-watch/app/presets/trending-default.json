@@ -1,0 +1,13 @@
+{
+  "id": "trending-default",
+  "view": "feed",
+  "label": "Alert feed: trending Solana tokens, $100K to $50M",
+  "description": "The original board's range: every token on the 1h and 24h trending lists between $100K and $50M market cap with $10K+ liquidity, and their phase changes over the last 48 hours.",
+  "inputs": {
+    "chain": "solana",
+    "min_mcap": 100000,
+    "max_mcap": 50000000,
+    "min_liquidity": 10000,
+    "hours": 48
+  }
+}

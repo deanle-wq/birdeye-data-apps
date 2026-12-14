@@ -1,0 +1,15 @@
+{
+  "id": "tcc",
+  "label": "$TCC · Trading Card Coin (BNB Chain)",
+  "inputs": {
+    "address": "0x5dca35e149721d7fa598fdb6f239f5e3e4227777",
+    "chain": "bsc",
+    "mode": "minutes",
+    "n": 4
+  },
+  "display": {
+    "symbol": "TCC",
+    "name": "Trading Card Coin",
+    "note": "Flap launch, 30 Nov 2026 15:03:22 UTC. The original followed 16 wallets that bought between +55 s and +3 min 28 s, and 6 more at +3 min 29 s to +3 min 38 s; the first 4 minutes cover all 22."
+  }
+}

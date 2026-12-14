@@ -1,0 +1,9 @@
+{
+  "id": "cashcat",
+  "label": "$CASHCAT · Cash Cat (Robinhood Chain)",
+  "inputs": {
+    "address": "0x020bfC650A365f8BB26819deAAbF3E21291018b4",
+    "chain": "robinhood",
+    "range": "30D"
+  }
+}

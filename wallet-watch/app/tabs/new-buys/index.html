@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The tokens a list of wallets bought recently, newest first, from Birdeye Data.">
+    <title>New Buys · Birdeye Data</title>
+    <link rel="icon" href="assets/logos/Birdeye_Data_Logomark_Light.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/tokens/tokens.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data">
+          <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="birdeye data">
+        </a>
+        <div class="product-title">
+          <span>Wallet Watch</span>
+          <strong>New buys</strong>
+        </div>
+        <div class="snapshot-state" id="pageState" role="status">Loading</div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Wallet list</p>
+          <h1 id="pageTitle">New buys</h1>
+          <p class="intro-copy" id="pageLede">Tokens each wallet bought in the window, newest first, with the price now.</p>
+        </div>
+        <div class="source-lockup">
+          <span>Wallet swaps</span><b>Birdeye Data</b>
+          <span>Price, market cap, liquidity</span><b>Birdeye Data</b>
+          <span>Token names and logos</span><b>Birdeye Data</b>
+        </div>
+      </section>
+
+      <section class="panel input-panel" aria-label="Wallets and settings">
+        <form class="input-form" id="walletForm" novalidate>
+          <label class="text-field wallets-field">
+            <span><b>Wallets</b> · one per line: a Solana or 0x address, with an optional label. Up to 20.</span>
+            <textarea id="walletInput" rows="4" spellcheck="false" autocomplete="off" placeholder="Main wallet  <Solana address>&#10;Trading  <0x address>&#10;<address without a label>"></textarea>
+          </label>
+          <div class="input-side">
+            <label class="select-field">
+              <span>Preset</span>
+              <select id="presetSelect"></select>
+            </label>
+            <label class="text-field">
+              <span>Page title</span>
+              <input id="titleInput" type="text" maxlength="80" autocomplete="off" placeholder="New buys">
+            </label>
+            <div class="input-pair">
+              <label class="text-field"><span>Window (hours)</span><input id="hoursInput" type="number" min="1" max="168" step="1" inputmode="numeric"></label>
+              <label class="text-field"><span>Minimum buy (USD)</span><input id="minUsdInput" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label class="text-field"><span>Tokens per wallet</span><input id="perWalletInput" type="number" min="1" max="20" step="1" inputmode="numeric"></label>
+              <label class="select-field"><span>Chain for 0x wallets</span>
+                <select id="evmChainSelect"><option value="bsc">BNB Chain</option><option value="base">Base</option><option value="ethereum">Ethereum</option></select>
+              </label>
+            </div>
+            <div class="input-actions">
+              <button class="button primary" id="loadButton" type="submit">Load buys</button>
+              <button class="button secondary" id="refreshButton" type="button">Refresh</button>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel coverage-panel" aria-labelledby="summaryTitle">
+        <div class="panel-head compact-head">
+          <div>
+            <h2 id="summaryTitle">Summary</h2>
+            <p id="summaryLine">All wallets in this view.</p>
+          </div>
+          <div class="endpoint-actions" aria-label="Endpoint documentation">
+            <a class="endpoint-link" href="https://data.birdeye.so/docs/data-api/transactions/get-trader-txs-seek-by-time" target="_blank" rel="noreferrer">View Trades Endpoint</a>
+            <a class="endpoint-link" href="https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-market-data-multiple" target="_blank" rel="noreferrer">View Market Data Endpoint</a>
+          </div>
+        </div>
+        <div class="metric-grid" id="metricGrid" aria-label="Summary">
+          <div class="metric-skeleton"></div><div class="metric-skeleton"></div><div class="metric-skeleton"></div><div class="metric-skeleton"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="feedTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="feedTitle">New buys</h2>
+            <p id="feedLine">One row per wallet and token: the latest buy in the window.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="feedTable">
+            <thead>
+              <tr>
+                <th scope="col">Last buy</th>
+                <th scope="col">Wallet</th>
+                <th scope="col">Token</th>
+                <th scope="col" class="numeric">Bought</th>
+                <th scope="col" class="numeric">Entry → now</th>
+                <th scope="col" class="numeric">Market cap</th>
+                <th scope="col" class="numeric">Liquidity</th>
+                <th scope="col" class="numeric">Sold in window</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="empty-state" id="feedEmpty" hidden>
+            <strong id="feedEmptyTitle">No buy in this window.</strong>
+            <span id="feedEmptyText">Try a longer window or a lower minimum.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="walletsTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="walletsTitle">Wallets</h2>
+            <p id="walletsLine">Each wallet is read on its own; a failed one can be retried.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="walletTable">
+            <thead>
+              <tr>
+                <th scope="col">Wallet</th>
+                <th scope="col">Chain</th>
+                <th scope="col" class="numeric">Swaps read</th>
+                <th scope="col" class="numeric">Tokens bought</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="empty-state" id="walletsEmpty" hidden>
+            <strong>No wallet to show.</strong>
+            <span>Paste at least one Solana or 0x address above, or pick a preset.</span>
+          </div>
+        </div>
+      </section>
+
+      <details class="method-panel">
+        <summary>Method, coverage and limits</summary>
+        <div class="method-grid">
+          <div><span>Swaps</span><p>Birdeye's wallet trades endpoint, every swap in the window, newest first, up to 5 pages of 100 per wallet. A wallet with more is marked "capped": its oldest swaps in the window are left out.</p></div>
+          <div><span>Buys</span><p>A buy is a swap that pays SOL, a wrapped native coin or a stablecoin and receives a token. Token-to-token swaps are skipped. Sells of the same token in the window are counted against it.</p></div>
+          <div><span>Price now</span><p>Birdeye's market data for each token, read when the wallet loads. "Entry → now" compares the first buy's price in the window with the price now.</p></div>
+          <div><span>0x wallets</span><p>Read on one EVM chain per view (BNB Chain by default). Solana addresses are always read on Solana.</p></div>
+        </div>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <span>Labels are the ones you typed or the preset's, not proof of who controls a wallet. Nothing here is advice to buy or sell.</span>
+      <a href="https://data.birdeye.so/docs/getting-started" target="_blank" rel="noreferrer">Birdeye Data docs</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "app": {
+    "id": "launchpad-board",
+    "name": "Launchpad Board",
+    "tagline": "Compare Solana's launchpads (the All launchpads tab is Solana only), then open one launchpad on any chain for detail."
+  },
+  "tabs": [
+    {
+      "id": "all-launchpads",
+      "label": "All launchpads",
+      "summary": "Every Solana launchpad, day by day, with a weekly league table. Solana only for now.",
+      "dir": "tabs/all-launchpads",
+      "port": 3130,
+      "start": "node server.mjs",
+      "url": "tabs/all-launchpads/"
+    },
+    {
+      "id": "board",
+      "label": "One launchpad",
+      "summary": "One launchpad's board, set by a config.",
+      "dir": "tabs/board",
+      "port": 3131,
+      "start": "node server.mjs",
+      "url": "tabs/board/"
+    },
+    {
+      "id": "pools",
+      "label": "Pool monitor",
+      "summary": "One token's pools: liquidity, volume, price per pool.",
+      "dir": "tabs/pools",
+      "port": 3132,
+      "start": "node server.mjs",
+      "url": "tabs/pools/"
+    },
+    {
+      "id": "exit-liquidity",
+      "label": "Exit liquidity",
+      "summary": "How much can be sold before price moves too far.",
+      "dir": "tabs/exit-liquidity",
+      "port": 3133,
+      "start": "node server.mjs",
+      "url": "tabs/exit-liquidity/"
+    },
+    {
+      "id": "screener",
+      "label": "Token screener",
+      "summary": "Screen tokens by market-cap tier, volume and a quality gate.",
+      "dir": "tabs/screener",
+      "port": 3134,
+      "start": "node server.mjs",
+      "url": "tabs/screener/"
+    }
+  ]
+}

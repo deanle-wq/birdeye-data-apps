@@ -1,0 +1,10 @@
+{
+  "default": "nvda",
+  "presets": [
+    "nvda",
+    "zec",
+    "pons",
+    "sol",
+    "spcx"
+  ]
+}

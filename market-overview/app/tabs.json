@@ -1,0 +1,36 @@
+{
+  "app": {
+    "id": "market-overview",
+    "name": "Market Overview",
+    "tagline": "One page for the state of the market."
+  },
+  "tabs": [
+    {
+      "id": "pulse",
+      "label": "Chain pulse",
+      "summary": "Chain heartbeat and snapshot cards.",
+      "dir": "tabs/pulse",
+      "port": 3140,
+      "start": "node server.mjs",
+      "url": "tabs/pulse/"
+    },
+    {
+      "id": "sectors",
+      "label": "Sector board",
+      "summary": "Price, volume and revenue for a list of tokens.",
+      "dir": "tabs/sectors",
+      "port": 3141,
+      "start": "node server.mjs",
+      "url": "tabs/sectors/"
+    },
+    {
+      "id": "money-flow",
+      "label": "Money flow",
+      "summary": "Smart money and tagged-wallet flows into a token.",
+      "dir": "tabs/money-flow",
+      "port": 3142,
+      "start": "node server.mjs",
+      "url": "tabs/money-flow/"
+    }
+  ]
+}

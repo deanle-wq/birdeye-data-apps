@@ -1,0 +1,12 @@
+{
+  "id": "laptop",
+  "label": "$LAPTOP (Base), top 50 traders by PnL over 7 days",
+  "inputs": {
+    "address": "0xb095274743941e953c746f9c228da9c18bb6ec29",
+    "chain": "base",
+    "time_frame": "7d",
+    "sort_by": "total_pnl",
+    "sort_type": "desc",
+    "limit": 50
+  }
+}

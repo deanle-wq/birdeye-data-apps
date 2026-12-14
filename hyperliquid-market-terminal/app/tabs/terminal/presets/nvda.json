@@ -1,0 +1,14 @@
+{
+  "id": "nvda",
+  "label": "NVIDIA (xyz:NVDA)",
+  "inputs": {
+    "market": "xyz:NVDA"
+  },
+  "display": {
+    "name": "NVIDIA",
+    "market": "NVDA / USD",
+    "description": "NVDA perpetual futures liquidation intelligence on Hyperliquid HIP-3 (XYZ)",
+    "mark": "N",
+    "logo": ""
+  }
+}

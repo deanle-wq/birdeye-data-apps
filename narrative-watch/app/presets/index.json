@@ -1,0 +1,8 @@
+{
+  "default": "safu",
+  "presets": [
+    "safu",
+    "kimchi",
+    "buffett"
+  ]
+}

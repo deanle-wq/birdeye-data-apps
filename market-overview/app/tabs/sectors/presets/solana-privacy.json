@@ -1,0 +1,25 @@
+{
+  "id": "solana-privacy",
+  "label": "Solana privacy sector",
+  "inputs": {
+    "chain": "solana",
+    "tokens": [
+      "ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs",
+      "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta",
+      "HuAXPyDWDaMYFKuwQHpqL1oPnj93zdzWmtvFGzCeCUa7",
+      "HgTGdc29D5bDMrDvsCLnorxz899VyDj7ZN7FPa6vpump",
+      "CdqUsAfihtKntBsXPrFaovYyr642zKmZmLxzwWQfsoar"
+    ],
+    "top": null,
+    "protocols": [
+      "privacy-cash",
+      "nullmask",
+      "veil",
+      "mixoor"
+    ]
+  },
+  "display": {
+    "title": "Solana privacy sector",
+    "note": "Tokens of Solana privacy protocols (Arcium ARX, Umbra UMBRA, Nullmask MASK, Veil VEIL, Mixoor MIXOOR), with protocol revenue from DefiLlama. Privacy Cash earns revenue but has no token, so it shows only in the revenue list. Token addresses are the ones DefiLlama lists for each protocol (2026-12-07)."
+  }
+}

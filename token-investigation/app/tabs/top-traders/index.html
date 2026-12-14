@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A token's top traders with each wallet's realized and unrealized PnL on that token. Built on Birdeye Data.">
+    <title>Top Traders PnL</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer"><img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data"></a>
+        <span class="product">Top Traders PnL</span>
+        <span class="status" id="status">Ready</span>
+      </header>
+
+      <form class="controls" id="form" novalidate>
+        <label class="grow">Token address<input id="address" autocomplete="off" spellcheck="false" placeholder="token address"></label>
+        <label>Chain<select id="chain"></select></label>
+        <label>Window<select id="time_frame"></select></label>
+        <label>Rank by<select id="sort_by">
+          <option value="volume">Volume</option>
+          <option value="trade">Trades</option>
+          <option value="total_pnl">Total PnL</option>
+          <option value="realized_pnl">Realized PnL</option>
+          <option value="unrealized_pnl">Unrealized PnL</option>
+        </select></label>
+        <label>Order<select id="sort_type"><option value="desc">Top</option><option value="asc">Bottom</option></select></label>
+        <label>Traders<select id="limit"></select></label>
+        <label>Preset<select id="preset"><option value="">(custom)</option></select></label>
+        <button id="load" type="submit">Load</button>
+      </form>
+
+      <div class="notice error" id="error" role="alert" hidden></div>
+      <div class="notice warn" id="warning" hidden></div>
+
+      <section id="result" hidden>
+        <div class="token-head">
+          <img id="logo" alt="">
+          <div>
+            <h1 id="name">Token</h1>
+            <div class="sub mono" id="caption"></div>
+          </div>
+        </div>
+        <div class="grid" id="stats"></div>
+
+        <div class="card">
+          <h2>Traders <span class="note" id="tableNote"></span>
+            <span class="tools">
+              <label>Show <select id="view"><option value="all">All</option><option value="gainers">Gainers</option><option value="losers">Losers</option></select></label>
+              <label>Sort <select id="tableSort">
+                <option value="total">Total PnL</option>
+                <option value="realized">Realized PnL</option>
+                <option value="unrealized">Unrealized PnL</option>
+                <option value="window_pnl">Window PnL</option>
+                <option value="volume_usd">Window volume</option>
+                <option value="rank">Birdeye rank</option>
+              </select></label>
+              <label class="check"><input type="checkbox" id="hideBots"> Hide bots</label>
+            </span>
+          </h2>
+          <div class="notice warn" id="pnlNote" hidden></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>#</th><th>Wallet</th><th class="num">Window volume</th><th class="num">Buys / sells</th><th class="num">Window PnL</th>
+                <th class="num">Realized</th><th class="num">Unrealized</th><th class="num">Total PnL</th><th class="num">Total %</th><th class="num">Invested</th>
+              </tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Check a wallet <span class="note">its PnL on this token, any wallet</span></h2>
+          <form class="controls" id="walletForm" novalidate>
+            <label class="grow">Wallet address<input id="wallet" autocomplete="off" spellcheck="false" placeholder="wallet address"></label>
+            <button id="walletButton" type="submit">Check PnL</button>
+          </form>
+          <div id="walletResult"></div>
+        </div>
+      </section>
+
+      <footer>Data: Birdeye Data API (top traders + wallet PnL per token). Window columns cover the chosen window; Realized, Unrealized, Total and Invested are the wallet's PnL on this token as Birdeye reports it. <span id="asOf"></span></footer>
+    </div>
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

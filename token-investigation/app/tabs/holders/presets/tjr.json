@@ -1,0 +1,13 @@
+{
+  "id": "tjr",
+  "label": "$TJR · The Top Floor Boss",
+  "inputs": {
+    "address": "4U4U8oXwDyVXGeTffMXds4NAgBgLFwq3wNvTCRTSpump",
+    "chain": "solana",
+    "top": 500
+  },
+  "display": {
+    "symbol": "TJR",
+    "name": "The Top Floor Boss"
+  }
+}

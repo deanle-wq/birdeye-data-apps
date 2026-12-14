@@ -1,0 +1,6 @@
+{
+  "default": "wsol",
+  "presets": [
+    "wsol"
+  ]
+}

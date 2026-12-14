@@ -1,0 +1,52 @@
+{
+  "id": "wsol",
+  "label": "Wrapped SOL (wSOL), top 100 holders",
+  "inputs": {
+    "address": "So11111111111111111111111111111111111111112",
+    "depth": 100
+  },
+  "snapshot": {
+    "label": "Saved sample: top 100 wSOL holders",
+    "token": {
+      "name": "Wrapped SOL",
+      "symbol": "SOL",
+      "logo": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png"
+    },
+    "observedAt": "2026-07-28T11:14:26.913Z",
+    "scanned": 100,
+    "resolved": 100,
+    "complete": false,
+    "identities": [
+      {
+        "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        "domain": "usedsaga.sol",
+        "domainsTotal": 5,
+        "balance": 84327.750866538
+      },
+      {
+        "address": "DD3AeAssFvjqTvRTrRAtpfjkBF8FpVKnFuwnMLN9haXD",
+        "domain": "buydgln.sol",
+        "domainsTotal": 1,
+        "balance": 16838.0039618
+      },
+      {
+        "address": "FERjPVNEa7Udq8CEv68h6tPL46Tq7ieE49HrE2wea3XT",
+        "domain": "smb-is-the-best.sol",
+        "domainsTotal": 1,
+        "balance": 215601.127247261
+      },
+      {
+        "address": "GugU1tP7doLeTw9hQP51xRJyS8Da1fWxuiy2rVrnMD2m",
+        "domain": "gigadad2.sol",
+        "domainsTotal": 1,
+        "balance": 451342.24548148
+      },
+      {
+        "address": "YubozzSnKomEnH3pkmYsdatUUwUTcm7s4mHJVmefEWj",
+        "domain": "phteve🐕beliepher.sol",
+        "domainsTotal": 1,
+        "balance": 8129.84593759
+      }
+    ]
+  }
+}

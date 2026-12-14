@@ -1,0 +1,14 @@
+{
+  "id": "superman",
+  "label": "Superman dev wallet (ANSEM, TJR, SUPERMAN creator)",
+  "inputs": {
+    "wallet": "yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe",
+    "check": 40,
+    "min_liquidity": 1000,
+    "title": "Superman dev wallet"
+  },
+  "display": {
+    "eyebrow": "Dev wallet · Solana",
+    "lede": "Every token this wallet created on Solana launchpads, which ones graduated, and which still have a market on Birdeye. On-chain facts only; no intent is asserted."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "uselaunch",
+  "label": "uselaunch on Solana",
+  "inputs": {
+    "list": "meme_list",
+    "chain": "solana",
+    "platform_ids": "FyHBKPyb7ZP5KMP8TeT8wtU5GYypqXK59gvBPQaEF8iu",
+    "max_tokens": 100
+  },
+  "display": {
+    "name": "uselaunch launchpad",
+    "unit": "uselaunch coins",
+    "note": "uselaunch.fun is a Raydium LaunchLab launchpad. Its platform account was read from Birdeye's meme detail of one of its coins (platform name \"launch\"). The type badge says whether the coin left its bonding curve."
+  }
+}

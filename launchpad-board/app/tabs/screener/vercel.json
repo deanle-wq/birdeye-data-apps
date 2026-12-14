@@ -1,0 +1,37 @@
+{
+  "framework": null,
+  "functions": {
+    "api/screen.mjs": {
+      "includeFiles": "presets/**"
+    }
+  },
+  "routes": [
+    {
+      "src": "/(.*)",
+      "headers": {
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(?:.*/)?(?:\\.(?!well-known)[^/]*|scripts|tests|docs|lib|node_modules|server\\.mjs|dev\\.mjs|test-tabs\\.mjs|package(?:-lock)?\\.json|vercel\\.json|README\\.md)(?:/.*)?$",
+      "status": 404,
+      "dest": "/_not_here"
+    },
+    {
+      "src": "^/.*%.*$",
+      "status": 404,
+      "dest": "/_not_here"
+    },
+    {
+      "src": "^/(?:tabs/[^/]+/)?api/(?:.*/.*|.*\\..*)$",
+      "status": 404,
+      "dest": "/_not_here"
+    },
+    {
+      "handle": "filesystem"
+    }
+  ]
+}

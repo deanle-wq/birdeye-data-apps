@@ -1,0 +1,41 @@
+{
+  "id": "fomo-active",
+  "label": "FOMO leaderboard, Sep 2026 radar (quiet since)",
+  "inputs": {
+    "title": "FOMO leaderboard · new buys",
+    "wallets": [
+      {
+        "label": "#1 Unipcs",
+        "address": "2heJbC32Tpfcb3nbUb5ER61K11FGZVfVGtVnDm6LDogF"
+      },
+      {
+        "label": "#1 Unipcs",
+        "address": "0x0a6ebed0155edb4b21d92ad02897a626cd90119e"
+      },
+      {
+        "label": "#4 Ethermonk",
+        "address": "0x2408ce75d217e3a70d6ca370c78c1b34d706f5a0"
+      },
+      {
+        "label": "#6 Salem",
+        "address": "0xb8f305f27ccc406373de0082cc06cb1d065504ea"
+      },
+      {
+        "label": "#10 Rowdy",
+        "address": "0x03ba951f72e59899ac8dab30cb5624dbe5d52bb8"
+      },
+      {
+        "label": "#16 Vee",
+        "address": "0xa0670863bd5cd0d60022bab2eed78e81e1a06bce"
+      }
+    ],
+    "hours": 72,
+    "min_usd": 10,
+    "per_wallet": 6,
+    "evm_chain": "bsc"
+  },
+  "display": {
+    "eyebrow": "FOMO PnL leaderboard · six wallets",
+    "lede": "The FOMO traders who bought most in the original September 2026 radar. Most of these wallets have stopped trading, so the list can be empty."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "pools-trade",
+  "label": "pools.trade launchpad · fixed list",
+  "inputs": {
+    "chain": "robinhood",
+    "tokens": [
+      "0x6245e67affA44a23077f0Ea7f981a8DC743a0c47",
+      "0x385b36Ff682Ab4C76E7c37A66b96aABC466471d5",
+      "0x1dF1F09c4Dd65C76746d53467361D536cDfDC719",
+      "0x658bF542C9384dC000A07540B0B29Ef7E79fe126",
+      "0x4a6Eec8A30b49d289B9Fc865Fd374b4D61eab8fB",
+      "0x18E674231A58c239Dc7DaeDcffE15Ec3A24cff5c",
+      "0xE2C24A2394415EA928653f27c74684C95057B13B",
+      "0xdBE9A8897f73Ee91FC2e1e27F9b50A72f9fE5A43",
+      "0xD3D5bE6558F84e628EE091B511Df92b4e461a53b",
+      "0xe8c044b717E87Eb583f828a990fd81f761AeDCD0",
+      "0xD7020736a3B5E3ba7978b6bF922B42f8217dB584",
+      "0xAd9e5FB798D12663911388A8d25EBa21D6141401",
+      "0x8750dA3e48345Ec0C5AAAACfcda2A004Da3B60c2",
+      "0x5ae8D07763d74ca5Bd22f8a5b26C6d953E61DFe2",
+      "0x298348d5b2e45C774E3ee4f1a0924071DfbDC8C7",
+      "0x1b6fAEE453A81EfD80f999455C132Fb0e1bFF11f",
+      "0xcd1fC623C597C201238686E19985a653238e36AA",
+      "0x808aB621dEb093F9b7A2deD12719E459465B6ABe",
+      "0xbcA2f7789815d7cf627A60e85f615532efB3BE96",
+      "0xB358766827d7C704d3c52a57b5Cf181D1b0ffC6c"
+    ],
+    "top": null,
+    "protocols": []
+  },
+  "display": {
+    "title": "pools.trade launchpad",
+    "note": "A fixed list: the 20 top-volume pools.trade tokens of the saved leaderboard (2026-08-07). Birdeye cannot list pools.trade tokens any more (the platformId field the fetcher filtered on is gone from token_overview, and meme/list does not run on Robinhood Chain), so membership is frozen; prices and volumes are live."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "dev-wallet",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Every token a Solana dev wallet created on pump.fun and how each one ended, with Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "top-traders-pnl",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "A token's top traders with each wallet's realized and unrealized PnL on that token, on Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

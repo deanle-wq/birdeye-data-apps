@@ -1,0 +1,7 @@
+{
+  "default": "wif-chart",
+  "presets": [
+    "wif-chart",
+    "wif-wallet"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "default": "ttwo-gta6",
+  "presets": [
+    "ttwo-gta6",
+    "anthropic-prestocks"
+  ]
+}

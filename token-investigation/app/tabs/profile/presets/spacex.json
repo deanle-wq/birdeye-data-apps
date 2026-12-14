@@ -1,0 +1,12 @@
+{
+  "id": "spacex",
+  "label": "SpaceX PreStocks (Solana), per-share view",
+  "inputs": {
+    "address": "PreANxuXjsy2pvisWWMNB6YaJNzr7681wJJr2rHsfTh",
+    "chain": "solana",
+    "range": "7D",
+    "split": 1,
+    "shares": 13100000000,
+    "mark": 157.86
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "wif-chart",
+  "label": "WIF chart, last 7 days",
+  "view": "chart",
+  "inputs": {
+    "token": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+    "window": "7d"
+  }
+}

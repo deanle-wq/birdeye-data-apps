@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Current holdings and net worth of one or more wallets, from Birdeye Data.">
+    <title>Portfolio Tracker · Birdeye Data</title>
+    <link rel="icon" href="assets/logos/Birdeye_Data_Logomark_Light.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/tokens/tokens.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data">
+          <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="birdeye data">
+        </a>
+        <div class="product-title">
+          <span>Portfolio</span>
+          <strong>Tracker</strong>
+        </div>
+        <div class="snapshot-state" id="pageState" role="status">Loading</div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Wallet portfolios</p>
+          <h1 id="pageTitle">Wallet portfolios</h1>
+          <p class="intro-copy" id="pageLede">Current holdings and net worth for each wallet, valued with Birdeye Data.</p>
+        </div>
+        <div class="source-lockup">
+          <span>Solana holdings and net worth</span><b>Birdeye Data</b>
+          <span>Missing token names and logos</span><b>Birdeye Data</b>
+        </div>
+      </section>
+
+      <section class="panel input-panel" aria-label="Wallets to track">
+        <form class="input-form" id="walletForm" novalidate>
+          <label class="text-field wallets-field">
+            <span><b>Wallets</b> · one per line: a Solana or 0x address, with an optional label. Up to 20.</span>
+            <textarea id="walletInput" rows="4" spellcheck="false" autocomplete="off" placeholder="Main wallet  <Solana address>&#10;Trading  <0x address>&#10;<address without a label>"></textarea>
+          </label>
+          <div class="input-side">
+            <label class="select-field">
+              <span>Preset</span>
+              <select id="presetSelect"></select>
+            </label>
+            <label class="text-field">
+              <span>Page title</span>
+              <input id="titleInput" type="text" maxlength="80" autocomplete="off" placeholder="Wallet portfolios">
+            </label>
+            <div class="input-actions">
+              <button class="button primary" id="loadButton" type="submit">Load wallets</button>
+              <button class="button secondary" id="refreshButton" type="button">Refresh numbers</button>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel coverage-panel" aria-labelledby="summaryTitle">
+        <div class="panel-head compact-head">
+          <div>
+            <h2 id="summaryTitle">Net worth summary</h2>
+            <p id="summaryLine">All wallets in this view, added together.</p>
+          </div>
+          <div class="endpoint-actions" aria-label="Endpoint documentation">
+            <a class="endpoint-link" href="https://data.birdeye.so/docs/data-api/wallet-networth-pnl/get-wallet-v2-current-net-worth" target="_blank" rel="noreferrer">View Portfolio Endpoint</a>
+            <a class="endpoint-link" href="https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-meta-data-multiple" target="_blank" rel="noreferrer">View Metadata Endpoint</a>
+          </div>
+        </div>
+        <div class="metric-grid" id="metricGrid" aria-label="Net worth summary">
+          <div class="metric-skeleton"></div><div class="metric-skeleton"></div><div class="metric-skeleton"></div><div class="metric-skeleton"></div>
+        </div>
+      </section>
+
+      <section class="panel wallets-panel" aria-labelledby="walletsTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="walletsTitle">Wallet portfolios</h2>
+            <p id="walletsLine">Open a wallet to see every holding.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="walletTable">
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" data-sort="label">Wallet</button></th>
+                <th scope="col">Chain</th>
+                <th scope="col" class="numeric"><button type="button" data-sort="value">Net worth</button></th>
+                <th scope="col" class="numeric"><button type="button" data-sort="holdings">Holdings</button></th>
+                <th scope="col" class="numeric">Largest holding</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="empty-state" id="tableEmpty" hidden>
+            <strong>No wallet to show.</strong>
+            <span>Paste at least one Solana or 0x address above, or pick a preset.</span>
+          </div>
+        </div>
+      </section>
+
+      <details class="method-panel">
+        <summary>Method, coverage and limits</summary>
+        <div class="method-grid">
+          <div><span>Solana</span><p>Birdeye's current net worth endpoint, every page of 100 holdings sorted by value, up to its 10,000-offset limit. Names and logos it leaves out come from Birdeye's token metadata endpoint.</p></div>
+          <div><span>EVM</span><p>Birdeye's wallet holdings cover Solana only, so 0x wallets show no holdings.</p></div>
+          <div><span>Totals</span><p>A wallet's net worth adds its chains. The summary adds the wallets. A chain or wallet that did not answer is marked, never counted as zero.</p></div>
+          <div><span>Refresh</span><p>The open wallet refreshes every 30 seconds. Answers are cached for 15 seconds, so several viewers cost one read.</p></div>
+        </div>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <span>Labels are the ones you typed or the preset's, not proof of who controls a wallet.</span>
+      <a href="https://data.birdeye.so/docs/getting-started" target="_blank" rel="noreferrer">Birdeye Data docs</a>
+    </footer>
+
+    <div class="drawer-layer" id="drawerLayer" hidden>
+      <button class="drawer-scrim" id="drawerScrim" type="button" aria-label="Close wallet detail"></button>
+      <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+        <header class="drawer-head">
+          <div class="drawer-identity">
+            <div class="avatar large" id="drawerAvatar" aria-hidden="true"></div>
+            <div>
+              <span id="drawerKind">Wallet</span>
+              <h2 id="drawerTitle">Wallet</h2>
+              <p id="drawerAddress"></p>
+            </div>
+          </div>
+          <button class="button secondary" id="drawerClose" type="button">Close</button>
+        </header>
+        <div class="drawer-status" id="drawerStatus" role="status"></div>
+        <div class="drawer-body" id="drawerBody"></div>
+      </aside>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

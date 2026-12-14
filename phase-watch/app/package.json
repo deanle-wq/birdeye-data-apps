@@ -1,0 +1,16 @@
+{
+  "name": "phase-watch",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Tag any token's market phase, and get an alert when a trending token changes phase. On Birdeye Data, with the phase-tags library in lib/phase-tags.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs lib/phase-tags/js/phase_tags.test.mjs",
+    "test:lib": "cd lib/phase-tags && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

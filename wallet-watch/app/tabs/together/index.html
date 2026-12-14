@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tokens several wallets bought, who entered first, how far price ran before each entry, and who bought after them. Birdeye Data.">
+    <title>Bought Together · Birdeye Data</title>
+    <link rel="icon" href="assets/logos/Birdeye_Data_Logomark_Light.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/tokens/tokens.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data">
+          <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="birdeye data">
+        </a>
+        <div class="product-title">
+          <span>Wallet Watch</span>
+          <strong>Bought together</strong>
+        </div>
+        <div class="snapshot-state" id="pageState" role="status">Loading</div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Wallet list</p>
+          <h1 id="pageTitle">Bought together</h1>
+          <p class="intro-copy" id="pageLede">Tokens two or more of these wallets bought, who entered first, and how far price ran before each entry.</p>
+        </div>
+        <div class="source-lockup">
+          <span>Wallet swaps</span><b>Birdeye Data</b>
+          <span>Price, market cap, names</span><b>Birdeye Data</b>
+          <span>Token trades after a buy</span><b>Birdeye Data</b>
+        </div>
+      </section>
+
+      <section class="panel input-panel" aria-label="Wallets and settings">
+        <form class="input-form" id="walletForm" novalidate>
+          <label class="text-field wallets-field">
+            <span><b>Wallets</b> · one per line: a Solana or 0x address, with an optional label. 2 to 20.</span>
+            <textarea id="walletInput" rows="4" spellcheck="false" autocomplete="off" placeholder="Alice  <Solana address>&#10;Bob  <Solana address>&#10;<address without a label>"></textarea>
+          </label>
+          <div class="input-side">
+            <label class="select-field">
+              <span>Preset</span>
+              <select id="presetSelect"></select>
+            </label>
+            <label class="text-field">
+              <span>Page title</span>
+              <input id="titleInput" type="text" maxlength="80" autocomplete="off" placeholder="Bought together">
+            </label>
+            <div class="input-pair">
+              <label class="text-field"><span>Window (hours)</span><input id="hoursInput" type="number" min="1" max="168" step="1" inputmode="numeric"></label>
+              <label class="text-field"><span>Minimum trade (USD)</span><input id="minUsdInput" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label class="text-field"><span>Minimum wallets</span><input id="minWalletsInput" type="number" min="2" max="20" step="1" inputmode="numeric"></label>
+              <label class="select-field"><span>Chain for 0x wallets</span>
+                <select id="evmChainSelect"><option value="bsc">BNB Chain</option><option value="base">Base</option><option value="ethereum">Ethereum</option></select>
+              </label>
+            </div>
+            <div class="input-actions">
+              <button class="button primary" id="loadButton" type="submit">Find shared buys</button>
+              <button class="button secondary" id="refreshButton" type="button">Refresh</button>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <p class="form-note">A read takes up to 5 pages of trades per wallet (20 wallets at most): a wide job, so a link or a preset shows a saved answer, and Find shared buys or Refresh starts a new read, limited per visitor each hour.</p>
+        </form>
+      </section>
+
+      <section class="panel coverage-panel" aria-labelledby="summaryTitle">
+        <div class="panel-head compact-head">
+          <div>
+            <h2 id="summaryTitle">Summary</h2>
+            <p id="summaryLine">All wallets in this view.</p>
+          </div>
+          <div class="endpoint-actions" aria-label="Endpoint documentation">
+            <a class="endpoint-link" href="https://data.birdeye.so/docs/data-api/transactions/get-trader-txs-seek-by-time" target="_blank" rel="noreferrer">View Trades Endpoint</a>
+            <a class="endpoint-link" href="https://data.birdeye.so/docs/data-api/stats/get-defi-v3-token-market-data-multiple" target="_blank" rel="noreferrer">View Market Data Endpoint</a>
+          </div>
+        </div>
+        <div class="metric-grid" id="metricGrid" aria-label="Summary">
+          <div class="metric-skeleton"></div><div class="metric-skeleton"></div><div class="metric-skeleton"></div><div class="metric-skeleton"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="tokensTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="tokensTitle">Tokens bought together</h2>
+            <p id="tokensLine">Most wallets first. Open a token for the entry order and the buying that followed each entry.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="tokenTable">
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col" class="numeric">Wallets</th>
+                <th scope="col">First in</th>
+                <th scope="col" class="numeric">Entry spread</th>
+                <th scope="col" class="numeric">Price since #1</th>
+                <th scope="col" class="numeric">Bought / sold</th>
+                <th scope="col" class="numeric">Market cap</th>
+                <th scope="col">State</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="empty-state" id="tokensEmpty" hidden>
+            <strong id="tokensEmptyTitle">No token was bought by two of these wallets.</strong>
+            <span id="tokensEmptyText">Try a longer window, a lower minimum, or more wallets.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="walletsTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="walletsTitle">Wallets</h2>
+            <p id="walletsLine">How often each wallet is in a shared buy, and how often it was first.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="walletTable">
+            <thead>
+              <tr>
+                <th scope="col">Wallet</th>
+                <th scope="col">Chain</th>
+                <th scope="col" class="numeric">Swaps read</th>
+                <th scope="col" class="numeric">Buys / sells</th>
+                <th scope="col" class="numeric">Shared buys</th>
+                <th scope="col" class="numeric">First in</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <details class="method-panel">
+        <summary>Method, coverage and limits</summary>
+        <div class="method-grid">
+          <div><span>Shared buys</span><p>Every wallet's swaps since the start of the window, oldest first (Birdeye wallet trades, up to 5 pages of 100; a capped wallet loses its newest swaps, not its first entries). A token counts when at least the minimum number of wallets bought it with SOL, a wrapped native coin or a stablecoin.</p></div>
+          <div><span>Entry order</span><p>Each wallet's first buy in the window. "Price since #1" is the price now against the first wallet's entry price; in the drawer, "Ran before entry" is each wallet's entry price against the first one. It is not anyone's PnL.</p></div>
+          <div><span>States</span><p>Forming: entries still spread out. Crowding: 4+ wallets inside one hour. Extended: price 100%+ above entry #1. Handoff: an early entrant sold while a later one still holds. A token can be several at once.</p></div>
+          <div><span>Follow-through</span><p>For one entry, Birdeye's token trades for the 30 minutes after it: other wallets' buying per minute, and the share of the position this wallet sold inside the window (70%+ sold, 20-69% trimmed).</p></div>
+        </div>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <span>Labels are the ones you typed or the preset's, not proof of who controls a wallet. No state here means safe, good, follow or avoid.</span>
+      <a href="https://data.birdeye.so/docs/getting-started" target="_blank" rel="noreferrer">Birdeye Data docs</a>
+    </footer>
+
+    <div class="drawer-layer" id="drawerLayer" hidden>
+      <button class="drawer-scrim" id="drawerScrim" type="button" aria-label="Close token detail"></button>
+      <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+        <header class="drawer-head">
+          <div class="drawer-identity">
+            <div id="drawerLogo" aria-hidden="true"></div>
+            <div>
+              <span id="drawerKind">Token</span>
+              <h2 id="drawerTitle">Token</h2>
+              <p id="drawerAddress"></p>
+            </div>
+          </div>
+          <button class="button secondary" id="drawerClose" type="button">Close</button>
+        </header>
+        <div class="drawer-body" id="drawerBody"></div>
+      </aside>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

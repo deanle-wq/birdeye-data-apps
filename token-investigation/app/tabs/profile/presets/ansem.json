@@ -1,0 +1,9 @@
+{
+  "id": "ansem",
+  "label": "$ANSEM · The Black Bull (Solana)",
+  "inputs": {
+    "address": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+    "chain": "solana",
+    "range": "30D"
+  }
+}

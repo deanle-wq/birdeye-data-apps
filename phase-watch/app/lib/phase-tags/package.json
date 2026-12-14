@@ -1,0 +1,14 @@
+{
+  "name": "phase-tags",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Label any token's market phase (FOMO, running, cooling, dumping, basing, rug, dead) from Birdeye Data candles. Python and JavaScript.",
+  "scripts": {
+    "tag": "node js/cli.mjs",
+    "tag:py": "python3 python/cli.py",
+    "test": "npm run test:js && npm run test:py",
+    "test:js": "node --test js/phase_tags.test.mjs tests/live.test.mjs",
+    "test:py": "cd python && python3 -m unittest test_phase_tags && cd .. && python3 -m unittest discover -s tests -p 'test_*.py'"
+  },
+  "engines": { "node": ">=18" }
+}

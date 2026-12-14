@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Exit Liquidity Card: how much of a token you could sell into the ETH, USDC and stablecoin side of its pools, from Birdeye Data.">
+    <title>Exit Liquidity Card · Birdeye Data</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar" data-chrome>
+        <a class="brand-link" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data API">
+          <img class="brand-logo" src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data">
+        </a>
+        <div class="divider-v"></div>
+        <h1>Exit Liquidity Card <span id="pageScope"></span></h1>
+        <span class="status"><i id="statusDot" class="dot"></i><span id="statusText">Loading</span></span>
+        <button class="secondary-btn compact" id="reloadBtn" type="button">Reload</button>
+        <a class="primary-btn compact" href="https://bds.birdeye.so/auth/sign-up?utm_source=deanlee&utm_medium=tool&utm_campaign=exit-liquidity-card&utm_id=diy" target="_blank" rel="noreferrer">Try Birdeye Data for free</a>
+      </header>
+
+      <form class="input-strip" id="tokenForm" aria-label="Choose tokens" data-chrome>
+        <label for="presetSelect">Preset</label>
+        <select id="presetSelect"></select>
+        <label for="chainSelect">Chain</label>
+        <select id="chainSelect"></select>
+        <label for="tokenInput">Tokens</label>
+        <input id="tokenInput" autocomplete="off" spellcheck="false" placeholder="One or more token addresses, comma-separated (up to 20)">
+        <label for="assetInput">Exit into</label>
+        <input id="assetInput" class="asset-input" autocomplete="off" spellcheck="false" placeholder="default for the chain">
+        <button class="primary-btn compact" type="submit">Open</button>
+        <span class="form-error" id="formError" role="alert"></span>
+      </form>
+
+      <div id="errorBox" class="banner" role="alert"></div>
+
+      <main id="main">
+        <section class="card summary-card">
+          <div class="card-title">
+            <div><strong id="summaryTitle">Exit liquidity</strong><h3 id="summarySub">How much you could sell into real money</h3></div>
+            <div class="title-actions">
+              <span class="chip"><i class="mini-dot"></i><span id="lastUpdated">Waiting for data</span></span>
+              <a class="endpoint-btn" href="https://docs.birdeye.so/reference/get-defi-v3-token-exit-liquidity" target="_blank" rel="noreferrer">Exit Liquidity</a>
+              <a class="endpoint-btn" href="https://docs.birdeye.so/reference/get-defi-v2-markets" target="_blank" rel="noreferrer">Markets</a>
+            </div>
+          </div>
+          <div class="stat-row" id="summaryStats"></div>
+          <p class="case-note" id="caseNote"></p>
+        </section>
+
+        <section class="exit-grid" id="exitCards"></section>
+
+        <p class="scope-note method-note" data-chrome>
+          <b>Exit liquidity</b> = the money on the other side of a token's pools, counted only in assets you would actually want to be paid in (<span id="assetList"></span>): roughly how much you could sell before those pools run dry and the price collapses.
+          The card uses Birdeye's exit-liquidity number when it has one; otherwise it adds up the pair-asset side of the token's <span id="poolLimit">20</span> deepest pools, capped at the token's total liquidity. <span id="birdeyeNote"></span>
+        </p>
+      </main>
+
+      <footer data-chrome>
+        <span>Data from <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data</a> (<code>/defi/v3/token/exit-liquidity</code>, <code>/defi/v2/markets</code>, <code>/defi/v3/token/market-data/multiple</code>) · <span id="footerChain"></span></span>
+        <span><a href="https://docs.birdeye.so/" target="_blank" rel="noreferrer">Birdeye Data docs</a></span>
+      </footer>
+    </div>
+
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "market-overview-pulse",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Chain heartbeat and Birdeye Blockchain Data cards (market metrics, transaction, accounts, token accounts, token metadata), each module a card.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

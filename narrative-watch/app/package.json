@@ -1,0 +1,16 @@
+{
+  "name": "narrative-watch",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Count every new launchpad token named after a theme, hour by hour, on Solana and BNB Chain, with Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build-registry": "node scripts/build-registry.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

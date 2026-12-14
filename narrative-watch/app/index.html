@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How many new launchpad tokens are named after an event, a meme or a person? A live count across Solana and BNB Chain launchpads, against the days before, with the older tokens that woke up. Powered by Birdeye Data.">
+    <title>Narrative Watch · Birdeye Data</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2">
+  </head>
+  <body>
+    <a class="skip-link" href="#tokens">Skip to the token list</a>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data API">
+          <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data" width="136" height="22">
+        </a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <span class="nav-product" id="navProduct">Narrative Watch</span>
+        <span class="live-pill" role="status" aria-live="polite"><i id="statusDot" class="dot" aria-hidden="true"></i><span id="statusText">Loading</span></span>
+        <a class="btn btn-primary" href="https://bds.birdeye.so/auth/sign-up?utm_source=deanlee&utm_medium=tool&utm_campaign=narrative-watch&utm_id=diy" target="_blank" rel="noreferrer">Try Birdeye Data for free</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <form class="input-bar" id="inputForm" aria-label="Choose a narrative">
+        <label for="presetSelect">Narrative</label>
+        <select id="presetSelect"></select>
+        <span class="custom-fields" id="customFields" hidden>
+          <label for="kwInput">Keywords</label>
+          <input id="kwInput" placeholder="comma separated, e.g. pepe, frog" autocomplete="off" spellcheck="false">
+          <label for="startInput">Start (UTC)</label>
+          <input id="startInput" type="datetime-local">
+          <label for="baselineInput">Baseline</label>
+          <select id="baselineInput"><option value="0">none</option><option value="1">1 day</option><option value="2" selected>2 days</option></select>
+          <label class="check"><input type="checkbox" name="chain" value="solana" checked> Solana</label>
+          <label class="check"><input type="checkbox" name="chain" value="bsc" checked> BNB Chain</label>
+        </span>
+        <button class="btn btn-secondary" type="submit">Count</button>
+        <span class="form-error" id="formError" role="alert"></span>
+        <span class="form-hint" id="capHint" hidden>A custom count reads every Solana launch in its window, so it starts only when you press Count. Limits: 8 keywords, a start within the last 7 days, at most <b id="capCalls">8,000</b> Birdeye calls per count, 6 counts an hour per visitor. The count runs in the server's memory while this tab is open; on a serverless deploy a cold server instance starts it over.</span>
+      </form>
+      <div id="startBox" class="banner start-box" role="status" hidden>
+        <span id="startText"></span>
+        <button class="btn btn-primary" id="startBtn" type="button">Start the count</button>
+      </div>
+      <div id="errorBox" class="banner" role="alert"></div>
+
+      <!-- ===== HERO ===== -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <span class="kicker-pill"><i aria-hidden="true"></i><span id="kickerChains">Live · launchpads</span></span>
+        <h1 id="heroTitle">Narrative Watch</h1>
+        <p class="lede" id="heroLede">Every new launchpad token whose name matches the narrative, counted live with Birdeye Data.</p>
+        <div class="hero-meta">
+          <span class="chip"><i class="sw sw-green" aria-hidden="true"></i><span id="lastUpdated">Waiting for data</span></span>
+          <span class="chip mono" id="startChip">Start: N/A</span>
+          <span class="chip mono" id="chainChip">x-chain: N/A</span>
+        </div>
+      </section>
+
+      <section class="kpi-grid kpi-grid-5" id="kpis" aria-label="Headline numbers"></section>
+
+      <!-- ===== PACE ===== -->
+      <section class="section" id="pace" aria-labelledby="paceTitle">
+        <div class="section-head">
+          <div>
+            <span class="kicker"><i aria-hidden="true"></i>Pace</span>
+            <h2 id="paceTitle">Tokens deployed per hour</h2>
+            <p id="paceLede">The days before the start for comparison, then every hour since.</p>
+          </div>
+          <div class="legend" aria-label="Chart legend">
+            <span data-chain-key="bsc"><i class="key key-bsc" aria-hidden="true"></i>BNB Chain</span>
+            <span data-chain-key="solana"><i class="key key-sol" aria-hidden="true"></i>Solana</span>
+          </div>
+        </div>
+        <div class="panel chart-panel">
+          <div class="chart" id="chart" role="img" aria-label="Tokens deployed per hour"></div>
+          <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+          <details class="table-view">
+            <summary>Show the hourly counts as a table</summary>
+            <div class="table-wrap table-wrap-short" tabindex="0" aria-label="Hourly counts, scrollable">
+              <table class="table-compact" id="hourTable">
+                <thead><tr><th scope="col">Hour (UTC)</th><th class="right" scope="col">BNB Chain</th><th class="right" scope="col">Solana</th><th class="right" scope="col">Total</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <div class="panel panel-flush theme-panel">
+          <div class="table-wrap table-wrap-auto" tabindex="0" aria-label="Tokens by theme, scrollable">
+            <table class="table-compact" id="themeTable">
+              <thead><tr>
+                <th scope="col">Theme</th><th scope="col">Name or ticker contains</th>
+                <th class="right" scope="col" id="sinceHead">New tokens since start</th><th class="right" scope="col" id="perDaySinceHead">Per day since start</th><th class="right" scope="col" id="beforeHead">Per day before</th><th class="right" scope="col">Pace change</th>
+                <th class="right" scope="col">On BNB Chain</th><th class="right" scope="col">On Solana</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="note note-pad" id="themeNote"></p>
+        </div>
+      </section>
+
+      <!-- ===== REVIVED ===== -->
+      <section class="section" id="revived" aria-labelledby="revivedTitle">
+        <div class="section-head">
+          <div>
+            <span class="kicker"><i aria-hidden="true"></i>Older tokens</span>
+            <h2 id="revivedTitle">Older tokens that woke up</h2>
+            <p id="revivedLede">Tokens with a matching name that existed before the start and traded after it.</p>
+          </div>
+        </div>
+        <div class="revived-list" id="revivedList"></div>
+        <p class="note" id="revivedNote"></p>
+      </section>
+
+      <!-- ===== TOKENS ===== -->
+      <section class="section" id="tokens" aria-labelledby="tokensTitle">
+        <div class="section-head">
+          <div>
+            <span class="kicker"><i aria-hidden="true"></i><span id="tokensKicker">Every new token</span></span>
+            <h2 id="tokensTitle">Ranked by volume since launch</h2>
+            <p id="tokensLede">Most of them never get real liquidity. Check the contract address before you trade.</p>
+          </div>
+          <div class="platform-chips" id="platformChips" aria-label="New tokens by launchpad"></div>
+        </div>
+        <div class="panel panel-flush">
+          <div class="table-wrap" tabindex="0" aria-label="New tokens, scrollable">
+            <table id="tokenTable">
+              <thead><tr>
+                <th scope="col">#</th><th scope="col">Token</th><th scope="col">Chain</th><th scope="col">Theme</th><th scope="col">Contract</th><th scope="col">Deployed</th>
+                <th class="right" scope="col">Liquidity</th><th class="right" scope="col">Vol since launch</th><th class="right" scope="col">Peak MC</th><th class="right" scope="col">Market cap</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="note note-pad" id="tableNote"></p>
+        </div>
+      </section>
+
+      <!-- ===== SOURCES ===== -->
+      <section class="section two-col" id="sources" aria-labelledby="sourcesTitle">
+        <div class="panel cta-panel panel-glow">
+          <span class="kicker"><i aria-hidden="true"></i>Built on Birdeye Data</span>
+          <h2 id="sourcesTitle">Every launch, two chains</h2>
+          <p>Birdeye's meme list carries the creation time and launchpad of every launchpad token on Solana and BNB Chain (Flap, four.meme). The page walks it from the baseline to now, matches names, then reads liquidity, market cap and volume for the matches. It refreshes on the server every 2 minutes, so visitors never need a key.</p>
+          <div class="code-line"><span>Launches, both chains</span><code>/defi/v3/token/meme/list</code></div>
+          <div class="code-line"><span>Prices, volume, peaks</span><code>/defi/v3/ohlcv</code></div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://bds.birdeye.so/auth/sign-up?utm_source=deanlee&utm_medium=tool&utm_campaign=narrative-watch&utm_id=diy" target="_blank" rel="noreferrer">Get a free API key</a>
+            <a class="btn btn-secondary" href="https://docs.birdeye.so/" target="_blank" rel="noreferrer">Read the docs</a>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">How it is counted</h3>
+          <dl class="source-grid">
+            <dt>Window</dt><dd id="windowText">N/A</dd>
+            <dt>Baseline</dt><dd id="baselineText">N/A</dd>
+            <dt id="launchesHead">Launches read since start</dt><dd id="launchesText">N/A</dd>
+            <dt>Theme rule</dt><dd>name or ticker matches a rule in the theme table; first match wins</dd>
+            <dt>BNB Chain completeness</dt><dd id="completeText">N/A</dd>
+            <dt>Volume since launch</dt><dd>Solana: Birdeye 7-day volume · BNB Chain: sum of 15-minute candles</dd>
+            <dt>Peak MC</dt><dd>highest 15-minute close × supply</dd>
+            <dt>Snapshot</dt><dd id="snapshotTime">N/A</dd>
+          </dl>
+          <p class="note" id="limitsNote"><b>Limits:</b> only tokens deployed through Solana launchpads that Birdeye tracks, Flap and four.meme are counted. Tokens minted directly, outside any launchpad, are not. Not financial advice.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <span>Built to showcase <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data</a>: every launchpad token with creation time, liquidity and volume. On-chain facts only.</span>
+      <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data API ↗</a>
+    </footer>
+
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

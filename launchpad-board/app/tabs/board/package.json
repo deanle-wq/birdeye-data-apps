@@ -1,0 +1,15 @@
+{
+  "name": "launchpad-board",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "One launchpad's board, set by a launchpad config: its tokens by 24h volume, sector totals, momentum and new launches, on Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

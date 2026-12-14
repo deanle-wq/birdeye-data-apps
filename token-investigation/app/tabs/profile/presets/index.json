@@ -1,0 +1,12 @@
+{
+  "default": "spacex",
+  "presets": [
+    "spacex",
+    "ansem",
+    "cz",
+    "cashcat",
+    "vlad",
+    "sato",
+    "ansem-portfolio"
+  ]
+}

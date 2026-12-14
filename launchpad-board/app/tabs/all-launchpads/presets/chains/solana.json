@@ -1,0 +1,197 @@
+{
+  "chain": "solana",
+  "label": "Solana",
+  "token_url": "https://birdeyeterminal.com/solana/token/{address}",
+  "all_time_start": 1700000000,
+  "rails": [
+    {
+      "source": "pump_dot_fun",
+      "row": "pump.fun",
+      "count_launches": true
+    },
+    {
+      "source": "meteora_dynamic_bonding_curve",
+      "row": "meteora dbc",
+      "platform_rows": {
+        "bags.fm": "bags"
+      },
+      "fee_claimers": true
+    },
+    {
+      "source": "raydium_launchlab",
+      "row": "other",
+      "platform_rows": {
+        "stonkfun": "stonkfun",
+        "letsbonk.fun": "bonk.fun",
+        "float": "float",
+        "raydium": "launchlab"
+      }
+    },
+    {
+      "source": "moonshot",
+      "row": "other",
+      "member": "Moonshot"
+    }
+  ],
+  "registries": [
+    {
+      "id": "otc",
+      "row": "otc",
+      "match": "any",
+      "carve_from": "pump_dot_fun",
+      "listed_on": [
+        "meteora_dynamic_bonding_curve"
+      ]
+    },
+    {
+      "id": "hooked",
+      "row": "hooked",
+      "match": "any",
+      "reported": true
+    },
+    {
+      "id": "sapling",
+      "row": "sapling",
+      "match": [
+        "pump_dot_fun"
+      ],
+      "carve_from": "pump_dot_fun"
+    }
+  ],
+  "fee_claimers": {
+    "E8QjCz3aX31Qk6ieEYzfVsfqmT3dbTaTEABwUUgZVGWL": "jupiter studio",
+    "GZjYfGyUNQfDChcQ66Gc3ZMcQqPEisyRYe1nPyQhP9bp": "ember",
+    "9RaoVypDNRDgy7tLLVPrJRzuR219P5ZxZ46F2TmzJpYc": "ant.fun",
+    "ANvsEBu7b3ehFnGbTkL8gDaaXs2MdyXtg7HRNUAEg3Ur": "whale tail",
+    "3N4mNNm7WNqnhPhkuMMxBkJjxbaaCg5QWRG2kCaFfarm": "farm"
+  },
+  "fee_claimer_group": {
+    "whale tail": "Whale Tail",
+    "farm": "FARM"
+  },
+  "unnamed_platforms": [
+    "",
+    "my launch platform"
+  ],
+  "unnamed_label": "LaunchLab",
+  "group_row": "other",
+  "farm_row": "meteora dbc",
+  "rows": [
+    {
+      "id": "pump.fun",
+      "label": "pump.fun",
+      "rail": "pump.fun",
+      "source": "Birdeye label",
+      "method": "Tokens on the pump.fun program, Mayhem mode included, minus OTC and Sapling coins."
+    },
+    {
+      "id": "otc",
+      "label": "OTC",
+      "rail": "pump.fun + Meteora DBC",
+      "source": "OTC registry",
+      "method": "Coins listed by otcdesks.cash. Launches by the registry's creation time."
+    },
+    {
+      "id": "sapling",
+      "label": "Sapling",
+      "rail": "pump.fun (ZEC)",
+      "source": "Sapling registry",
+      "method": "Coins listed by sapling.cash, paired with ZEC."
+    },
+    {
+      "id": "meteora dbc",
+      "label": "Meteora DBC (other)",
+      "rail": "Meteora DBC",
+      "source": "Birdeye label",
+      "method": "Meteora DBC tokens not attributed to a launchpad below. Clone farms and two deployer bots stay here and are flagged."
+    },
+    {
+      "id": "bags",
+      "label": "Bags",
+      "rail": "Meteora DBC",
+      "source": "Birdeye label",
+      "method": "Birdeye platform_name bags.fm."
+    },
+    {
+      "id": "jupiter studio",
+      "label": "Jupiter Studio",
+      "rail": "Meteora DBC",
+      "source": "Fee claimer",
+      "method": "DBC pool configs whose fee claimer is E8QjCz3…"
+    },
+    {
+      "id": "ember",
+      "label": "Ember",
+      "rail": "Meteora DBC",
+      "source": "Fee claimer",
+      "method": "DBC pool configs whose fee claimer is GZjYfGy…, the claimer on Ember's own token."
+    },
+    {
+      "id": "ant.fun",
+      "label": "ANT.FUN",
+      "rail": "Meteora DBC",
+      "source": "Fee claimer",
+      "method": "DBC pool configs whose fee claimer is 9RaoVy…; coins paired with ANTFUN."
+    },
+    {
+      "id": "stonkfun",
+      "label": "StonkFun",
+      "rail": "Raydium LaunchLab",
+      "source": "Birdeye label",
+      "method": "Birdeye platform_name stonkfun."
+    },
+    {
+      "id": "bonk.fun",
+      "label": "BONK.fun",
+      "rail": "Raydium LaunchLab",
+      "source": "Birdeye label",
+      "method": "Birdeye platform_name letsbonk.fun."
+    },
+    {
+      "id": "float",
+      "label": "Float",
+      "rail": "Raydium LaunchLab",
+      "source": "Birdeye label",
+      "method": "Birdeye platform_name float."
+    },
+    {
+      "id": "launchlab",
+      "label": "Raydium LaunchLab",
+      "rail": "Raydium LaunchLab",
+      "source": "Birdeye label",
+      "method": "Birdeye platform_name raydium: launches on Raydium's own LaunchLab front-end."
+    },
+    {
+      "id": "other",
+      "label": "Other launchpads",
+      "rail": "LaunchLab, Meteora DBC, Moonshot",
+      "source": "Birdeye label + fee claimer",
+      "method": "Every other LaunchLab front-end (by platform_name, or platform id when unnamed), Moonshot, and the small DBC launchpads Whale Tail and FARM (by fee claimer)."
+    },
+    {
+      "id": "hooked",
+      "label": "Hooked",
+      "rail": "Meteora DBC",
+      "source": "Hooked API",
+      "volume_only_if_traded": true,
+      "method": "Hooked's own coin list (hookedpad.com/api/launches). Birdeye shows no trades for its Token-2022 hook tokens, so only launches are measured."
+    }
+  ],
+  "series": [
+    "pump.fun",
+    "meteora dbc",
+    "otc",
+    "bags",
+    "stonkfun",
+    "bonk.fun"
+  ],
+  "copy": {
+    "description": "Daily launches, graduations and volume for every Solana launchpad, from pump.fun to the launchpads built on Meteora DBC and Raydium LaunchLab. Measured token by token with Birdeye Data.",
+    "launches_note": "Launches are counted on the day the token was created. pump.fun is counted from Birdeye's list page by page; OTC, Sapling and Hooked use their own coin lists.",
+    "graduations_note": "Graduations are counted on the day they happened, from Birdeye's graduated flag. Each launchpad sets its own bar, so compare a launchpad with itself over time. Hooked's graduations have no date in its coin list and are left out.",
+    "launchpads_method": "Birdeye files each token under a rail (pump.fun, Meteora DBC, Raydium LaunchLab, Moonshot) and often a platform name. Rows built on a shared rail are separated: OTC, Sapling and Hooked by their own coin lists; Jupiter Studio, Ember, ANT.FUN, Whale Tail and FARM by the fee claimer in each Meteora DBC pool config (POST /blockchain/v1/account/detail/multiple); LaunchLab front-ends by platform name, or platform id when unnamed.",
+    "farms_method": "Meteora DBC fee claimers that create {farmMinTokens}+ tokens in the last week of the range with {farmMinGradShare}+ graduating at once. They stay in Meteora DBC (other) and are reported there.",
+    "backdrop_note": "Chain-wide USD volume is not shown. Against Allium's count over the 90 days to Nov 19, 2026, Birdeye's daily Solana volume ran a median 1.5x higher and up to 6.9x on single days (Sep 30), while trade counts matched within 10%. Mispriced tokens inflate the dollar figure, so this page sums volume token by token with credibility rules instead.",
+    "not_covered": "Launchpad fee revenue and buybacks, and trading-terminal attribution. Hooked's volume: Birdeye shows no trades for its Token-2022 hook tokens."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "nvda-weekend",
+  "label": "NVDA weekend · Robinhood Chain · 6–9 Nov 2026",
+  "inputs": {
+    "token": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+    "chain": "robinhood",
+    "ticker": "NVDA",
+    "pool": "0xd4EB21209C4D6093f80B5b84f5C45cc093EA14a3",
+    "from": "2026-11-06T09:00Z",
+    "to": "2026-11-10T01:00Z",
+    "marker": "2026-11-08T20:12Z|CNBC publishes the story"
+  },
+  "display": {
+    "title": "NVIDIA stock token, 6–9 Nov weekend",
+    "note": "Jensen Huang's email to Nvidia staff became public on Sunday 8 Nov 2026, with Nasdaq closed. The Robinhood NVDA token on Robinhood Chain kept trading; Nasdaq reopened at 4am ET Monday (pre-market)."
+  }
+}

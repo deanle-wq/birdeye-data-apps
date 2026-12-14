@@ -1,0 +1,77 @@
+{
+  "id": "buffett",
+  "label": "Buffett: tokens named after Warren Buffett after Berkshire's announcement",
+  "inputs": {
+    "themes": [
+      {
+        "id": "buffett",
+        "label": "Buffett",
+        "words": [
+          "buffett",
+          "buffet"
+        ],
+        "pattern": "buff+et+"
+      },
+      {
+        "id": "warren",
+        "label": "Warren",
+        "words": [
+          "warren"
+        ],
+        "pattern": "warren"
+      },
+      {
+        "id": "berkshire",
+        "label": "Berkshire Hathaway",
+        "words": [
+          "berkshire",
+          "hathaway"
+        ],
+        "pattern": "berkshire|hathaway"
+      },
+      {
+        "id": "omaha",
+        "label": "Omaha",
+        "words": [
+          "omaha"
+        ],
+        "pattern": "omaha"
+      },
+      {
+        "id": "brk",
+        "label": "BRK",
+        "words": [
+          "brk",
+          "brk.b"
+        ],
+        "pattern": "\\bbrk\\b|brk\\.?b"
+      }
+    ],
+    "start": "2026-12-01T23:00:00Z",
+    "baseline_days": 2,
+    "end": "2026-12-04T07:32:36Z",
+    "chains": [
+      "solana",
+      "bsc"
+    ],
+    "search_keywords": [
+      "buffett",
+      "buffet",
+      "warren",
+      "berkshire",
+      "omaha",
+      "brk"
+    ]
+  },
+  "copy": {
+    "title": "Buffett Watch",
+    "headline": "How many tokens were named after Warren Buffett after the news?",
+    "topic": "Buffett tokens",
+    "topic_one": "Buffett token",
+    "event": "the news",
+    "event_long": "Berkshire Hathaway's announcement (1 Dec 2026, 23:01 UTC)",
+    "marker": "News",
+    "disclaimer": "A token named after Warren Buffett has no link to him or to Berkshire Hathaway."
+  },
+  "registry": "presets/registries/buffett.json"
+}

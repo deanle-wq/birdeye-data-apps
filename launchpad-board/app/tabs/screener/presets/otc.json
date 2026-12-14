@@ -1,0 +1,24 @@
+{
+  "id": "otc",
+  "label": "OTC launchpad on Solana",
+  "inputs": {
+    "universe": "otc",
+    "chain": "solana",
+    "floor": 5000,
+    "mid": 100000,
+    "large": 1000000,
+    "min_holders": 50,
+    "min_traders": 25,
+    "trade_hours": 24,
+    "max_holders": 100000,
+    "fresh_hours": 24,
+    "fresh_min_holders": 25,
+    "fresh_min_traders": 15,
+    "fresh_trade_hours": 1,
+    "top": 12
+  },
+  "display": {
+    "name": "OTC launchpad",
+    "note": "OTC (otcdesks.cash) coins route their creator fees into tokenised stocks, pre-IPO names or crypto baskets paid to holders. The universe is OTC's public coin list (top by volume and market cap, plus the newest launches); prices, holders, traders and trades come from Birdeye. For OTC the identity gate also needs a reward route."
+  }
+}

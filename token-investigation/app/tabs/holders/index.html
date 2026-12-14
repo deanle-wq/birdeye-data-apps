@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Top 500 holders of any Solana token and the holder bubble map, live from Birdeye Data.">
+    <title>Holders</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer"><img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data"></a>
+        <span class="status" id="status"><i></i><span id="statusText">Ready</span></span>
+      </header>
+
+      <form class="console" id="form" novalidate>
+        <label class="field grow">
+          <span>Token address</span>
+          <input id="address" name="address" autocomplete="off" spellcheck="false" placeholder="Solana token mint">
+        </label>
+        <label class="field">
+          <span>Chain</span>
+          <select id="chain" name="chain"><option value="solana">Solana</option></select>
+        </label>
+        <label class="field">
+          <span>Preset</span>
+          <select id="preset" name="preset"></select>
+        </label>
+        <button class="button" id="submit" type="submit">Map holders</button>
+      </form>
+      <p class="message" id="message" hidden></p>
+
+      <section class="head" id="head" hidden>
+        <img id="logo" alt="" hidden>
+        <div>
+          <h1 id="title">Holders</h1>
+          <p class="lede" id="lede"></p>
+        </div>
+      </section>
+
+      <section class="panel" id="mapPanel" hidden>
+        <div class="panel-head">
+          <h2>Holder bubble map</h2>
+          <div class="seg" id="view" role="group" aria-label="Holders drawn">
+            <button type="button" data-top="100">Top 100</button>
+            <button type="button" data-top="500">Top 500</button>
+          </div>
+        </div>
+        <div class="map-layout">
+          <div class="map-wrap" id="mapWrap">
+            <canvas id="map" aria-label="Holder bubble map"></canvas>
+            <div class="tip" id="tip"></div>
+          </div>
+          <div class="side">
+            <div class="tiles" id="tiles"></div>
+            <h3>Clusters by rank</h3>
+            <ul class="rings" id="rings"></ul>
+            <p class="note">Bubble size: square root of balance. Gold: top 10. Drag to pan, scroll to zoom.</p>
+          </div>
+        </div>
+        <p class="warning" id="warning" hidden></p>
+      </section>
+
+      <section class="panel" id="trendPanel" hidden>
+        <div class="panel-head">
+          <h2>Holders vs price</h2>
+          <div class="seg" id="trendView" role="group" aria-label="Holders vs price window">
+            <button type="button" data-trend="4D">4 days · hourly</button>
+            <button type="button" data-trend="30D">30 days</button>
+            <button type="button" data-trend="90D">90 days</button>
+          </div>
+        </div>
+        <div class="tiles trend-tiles" id="trendTiles"></div>
+        <div class="trend-wrap" id="trendWrap">
+          <svg id="trendChart" role="img" aria-label="Holder count and price over time"></svg>
+          <div class="tip" id="trendTip"></div>
+        </div>
+        <p class="legend"><span class="key holders"></span>Holder count (left axis) <span class="key price"></span>Price in USD (right axis)</p>
+        <p class="note" id="trendNote"></p>
+      </section>
+
+      <section class="panel" id="tablePanel" hidden>
+        <div class="panel-head">
+          <h2>Top holders</h2>
+          <input class="search" id="search" placeholder="Search owner" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Owner</th><th>Cluster</th><th class="right">Balance</th><th class="right">Supply</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="note" id="tableNote"></p>
+      </section>
+
+      <footer class="footer">
+        <span>Data: <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data</a> · <code>/defi/token_overview</code>, <code>/defi/v3/token/market-data</code>, <code>/defi/v3/token/holder</code>, <code>/token/v1/holder/chart</code>, <code>/defi/history_price</code></span>
+        <span id="captured"></span>
+      </footer>
+    </div>
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="bubble.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "id": "standard-reserve",
+  "label": "Standard Reserve launchpad · fixed list",
+  "inputs": {
+    "chain": "robinhood",
+    "tokens": [
+      "0xCcd32Cb36AAc5EC0CD6122305CF42130C3694953",
+      "0x958aB20C0e424a4C5DA83FE22435230E148520d8",
+      "0x7c0495053F47Ec52eb4b678c4ad8f572dF745BFE",
+      "0x6f60aa850a132F71fcFdac63dF2011e7a6D4AcdC",
+      "0xA8dB9c3Be8adD06139e0eC9AF15aE305D353Be5b",
+      "0x8b1219f50123a5d6c69208c38A2bd0e60Bd3a4D9",
+      "0xc2ae1d10D0D5d78a897FFe35FF1179287A033e8E",
+      "0xCDa77B7F1ece1d94428bED3b759b83F709968D6F",
+      "0x981e740bD0250bE91A58ca6543eF638fd1d6f4DA",
+      "0x7238DCdB3C6a34C7a79f3D553db07169d82b85C3",
+      "0x5452fCb54894027801cf8852E6ACBcA2890Cb5F7",
+      "0x9994Bfa979179aF4BB0fbcD7f2dF0D20a86637dE",
+      "0x222ACf7BdE250F7740C82204d6cD69c93B297092",
+      "0x823771bE6f02BF99af943B88F397118a52319EFE",
+      "0xbf9b33eD15069775E799c7af7ccb0637f8eeb9Bf",
+      "0x5178cDd2d348A8886A1BA241702eC28843ABC452",
+      "0xDC9bc6C8689168Dc952b845aa7fba95A2973b25E",
+      "0x30ca290672a9e0B3Efe9515565cd18c142872374",
+      "0xfd4e81e1F2d8dE7366B0ee64Ddc3a4815F27C309",
+      "0x28269F45f7e109C13FD3e8C5C342068f1625ed4a"
+    ],
+    "top": null,
+    "protocols": []
+  },
+  "display": {
+    "title": "Standard Reserve launchpad",
+    "note": "A fixed list: the 20 top-volume Standard Reserve tokens of the saved leaderboard (2026-10-23). Membership came from the launchpad's own registry, not from Birdeye, so it is frozen here; prices and volumes are live. Bonding-curve tokens show $0 liquidity in Birdeye and are flagged."
+  }
+}

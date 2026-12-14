@@ -1,0 +1,85 @@
+{
+  "app": {
+    "id": "token-investigation",
+    "name": "Token Investigation",
+    "tagline": "Any token, a full profile in sections."
+  },
+  "input": {
+    "name": "token",
+    "label": "Token address",
+    "placeholder": "token address",
+    "chains": [
+      "solana",
+      "ethereum",
+      "bsc",
+      "base",
+      "arbitrum",
+      "optimism",
+      "polygon",
+      "avalanche",
+      "robinhood"
+    ]
+  },
+  "tabs": [
+    {
+      "id": "profile",
+      "label": "Profile",
+      "summary": "Token profile and market data.",
+      "dir": "tabs/profile",
+      "port": 3120,
+      "start": "node server.mjs",
+      "url": "tabs/profile/",
+      "params": {
+        "token": "address"
+      }
+    },
+    {
+      "id": "holders",
+      "label": "Holders",
+      "summary": "Holders, the bubble map and holder count vs price.",
+      "dir": "tabs/holders",
+      "port": 3121,
+      "start": "node server.mjs",
+      "url": "tabs/holders/",
+      "params": {
+        "token": "address"
+      }
+    },
+    {
+      "id": "early-buyers",
+      "label": "Early buyers",
+      "summary": "Do the first N buyers still hold?",
+      "dir": "tabs/early-buyers",
+      "port": 3122,
+      "start": "node server.mjs",
+      "url": "tabs/early-buyers/",
+      "params": {
+        "token": "address"
+      }
+    },
+    {
+      "id": "holder-quality",
+      "label": "Holder quality",
+      "summary": "Holder identity scan (.sol domains) with a shareable PNG.",
+      "dir": "tabs/holder-quality",
+      "port": 3123,
+      "start": "node server.mjs",
+      "url": "tabs/holder-quality/",
+      "params": {
+        "token": "address"
+      }
+    },
+    {
+      "id": "top-traders",
+      "label": "Top traders PnL",
+      "summary": "PnL of the token's top traders.",
+      "dir": "tabs/top-traders",
+      "port": 3124,
+      "start": "node server.mjs",
+      "url": "tabs/top-traders/",
+      "params": {
+        "token": "address"
+      }
+    }
+  ]
+}

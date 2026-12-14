@@ -1,0 +1,11 @@
+{
+  "id": "solana",
+  "label": "Solana: every launchpad, 30 days to 12 Dec 2026 (saved)",
+  "inputs": {
+    "chain": "solana",
+    "days": 30
+  },
+  "snapshot": "presets/snapshots/solana.json",
+  "snapshot_note": "Saved by scripts/save-snapshot.mjs (30 complete UTC days, 12 Nov to 11 Dec, plus 12 Dec so far). Build live to recount the last 30 days.",
+  "refresh_days": 7
+}

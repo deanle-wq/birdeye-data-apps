@@ -1,0 +1,48 @@
+{
+  "id": "ansem",
+  "label": "ANSEM + six project tokens",
+  "inputs": {
+    "address": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+    "tokens": [
+      "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+      "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+      "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g"
+    ],
+    "chain": "solana",
+    "frames": [
+      "1h",
+      "4h",
+      "8h",
+      "24h"
+    ],
+    "overview_frames": [
+      "1h",
+      "4h",
+      "24h"
+    ],
+    "window": "24h",
+    "tags": [
+      "smart_trader",
+      "kol"
+    ],
+    "hours": 24,
+    "interval": "1d",
+    "sort": "smart_traders_no",
+    "style": "all",
+    "cards": [
+      "flow",
+      "overview",
+      "trade",
+      "batch",
+      "tags",
+      "smart-list"
+    ]
+  },
+  "display": {
+    "title": "ANSEM",
+    "note": "Cards 1 to 3 and 5 read one token, ANSEM (The Black Bull), chosen in the original because its KOL wallets traded with a clear direction. Card 4 reads six established project tokens in one batch call: W, ZEC, JUP, RAY, GRASS and HYPE. Card 6 is Birdeye's chain-wide Smart Money list."
+  }
+}

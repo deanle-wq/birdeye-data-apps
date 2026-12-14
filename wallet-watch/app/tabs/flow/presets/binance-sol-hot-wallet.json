@@ -1,0 +1,18 @@
+{
+  "id": "binance-sol-hot-wallet",
+  "label": "Binance Solana hot wallet, withdrawals, last hour",
+  "inputs": {
+    "wallet": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+    "direction": "out",
+    "token": "",
+    "hours": 1,
+    "destination": "",
+    "gap": 24,
+    "exclude": "Binance",
+    "title": "Binance Solana withdrawals"
+  },
+  "display": {
+    "eyebrow": "Binance hot wallet · Solana",
+    "lede": "Every transfer out of the wallet Birdeye labels Binance, by hour and token. Moves to other Binance wallets are kept apart."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "wallet-token-pnl",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Realized and unrealized PnL per token for one wallet, with Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

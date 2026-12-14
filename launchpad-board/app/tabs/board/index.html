@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Launchpad Board: one launchpad's tokens ranked by 24h volume, with sector totals, momentum and new launches, from Birdeye Data.">
+    <title>Launchpad Board · Birdeye Data</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <a class="brand-link" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data API">
+          <img class="brand-logo" src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data">
+        </a>
+        <div class="divider-v"></div>
+        <h1>Launchpad Board <span id="pageLabel"></span></h1>
+        <span class="status"><i id="statusDot" class="dot"></i><span id="statusText">Loading</span></span>
+        <button class="secondary-btn compact" id="reloadBtn" type="button">Reload</button>
+        <a class="primary-btn compact" href="https://bds.birdeye.so/auth/sign-up?utm_source=deanlee&utm_medium=tool&utm_campaign=launchpad-board&utm_id=diy" target="_blank" rel="noreferrer">Try Birdeye Data for free</a>
+      </header>
+
+      <form class="input-strip" id="configForm" aria-label="Launchpad config">
+        <label for="presetSelect">Launchpad</label>
+        <select id="presetSelect"></select>
+        <label for="listSelect">List</label>
+        <select id="listSelect"></select>
+        <label for="chainSelect">Chain</label>
+        <select id="chainSelect"></select>
+        <label for="sourceInput" id="sourceLabel">Source</label>
+        <input id="sourceInput" class="wide" autocomplete="off" spellcheck="false">
+        <label for="maxInput">Max tokens</label>
+        <input id="maxInput" class="narrow" inputmode="numeric" autocomplete="off">
+        <label for="rulesInput">Type rules</label>
+        <input id="rulesInput" class="mid" autocomplete="off" spellcheck="false" placeholder="prefix:Label,…">
+        <button class="primary-btn compact" type="submit">Open</button>
+        <span class="form-hint" id="sourceHint"></span>
+        <span class="form-hint" id="capHint"></span>
+        <span class="form-error" id="formError" role="alert"></span>
+      </form>
+
+      <div id="errorBox" class="banner" role="alert"></div>
+
+      <main id="main">
+        <section class="card">
+          <div class="board-head">
+            <div>
+              <h2 id="boardTitle">Loading…</h2>
+              <p class="case-note" id="caseNote"></p>
+              <div class="source-line">
+                <span class="chip"><i class="mini-dot"></i><span id="lastUpdated">Waiting for data</span></span>
+                <span class="chip" id="discoveryChip"></span>
+              </div>
+            </div>
+            <div class="stat-row" id="pulseStats"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">
+            <div><strong>Leaderboard</strong><h3 id="leaderSub">Every token the config finds, by 24h volume</h3></div>
+            <div class="title-actions">
+              <div class="seg" id="typeFilter"></div>
+              <input id="searchInput" class="search" placeholder="Search symbol, name, address" autocomplete="off">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="leaderTable">
+              <thead><tr>
+                <th class="right">#</th>
+                <th data-sort="symbol">Token</th>
+                <th class="right" data-sort="price">Price</th>
+                <th class="right" data-sort="price_change_1h">1h</th>
+                <th class="right" data-sort="price_change_24h">24h</th>
+                <th class="right" data-sort="volume_24h">Vol 24h</th>
+                <th class="right" data-sort="liquidity">Liquidity</th>
+                <th class="right" data-sort="liq_ratio">Liq/MC</th>
+                <th class="right" data-sort="market_cap">Mkt cap</th>
+                <th class="right" data-sort="trades_24h">Trades</th>
+                <th class="right" data-sort="unique_wallets_24h">Traders</th>
+                <th data-sort="buy_share">Buy / sell</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="scope-note"><b>Liq/MC</b> = liquidity ÷ market cap (green ≥ 15%, amber ≥ 5%). <b>Buy / sell</b> = share of 24h buy trades, or of buy volume when trade counts are missing. Holder and trader totals are summed per token, so a wallet in two tokens counts twice.</p>
+        </section>
+
+        <section class="grid two">
+          <article class="card">
+            <div class="card-title">
+              <div><strong>Heating up</strong><h3>Most volume in the window, with the price move</h3></div>
+              <div class="seg" id="heatTf">
+                <button type="button" data-tf="1h" aria-pressed="true">1h</button>
+                <button type="button" data-tf="4h">4h</button>
+                <button type="button" data-tf="24h">24h</button>
+              </div>
+            </div>
+            <div id="heatingList" class="heat-list"></div>
+          </article>
+          <article class="card">
+            <div class="card-title">
+              <div><strong>Newest</strong><h3 id="radarSub">Most recent launches in the list</h3></div>
+            </div>
+            <div id="radarGrid" class="radar-grid"></div>
+          </article>
+        </section>
+      </main>
+
+      <footer>
+        <span>Market data from <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data</a> · <span id="footerSource"></span></span>
+        <span><a href="https://docs.birdeye.so/" target="_blank" rel="noreferrer">Birdeye Data docs</a></span>
+      </footer>
+    </div>
+
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

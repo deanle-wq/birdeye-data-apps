@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sector Board: price, 24h volume and protocol revenue for a list of tokens, from Birdeye Data.">
+    <title>Sector Board · Birdeye Data</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <a class="brand-link" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data API">
+          <img class="brand-logo" src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data">
+        </a>
+        <div class="divider-v"></div>
+        <h1>Sector Board <span id="pageTitle"></span></h1>
+        <span class="status"><i id="statusDot" class="dot"></i><span id="statusText">Loading</span></span>
+        <button class="secondary-btn compact" id="reloadBtn" type="button">Reload</button>
+        <a class="primary-btn compact" href="https://bds.birdeye.so/auth/sign-up?utm_source=deanlee&utm_medium=tool&utm_campaign=sector-board&utm_id=diy" target="_blank" rel="noreferrer">Try Birdeye Data for free</a>
+      </header>
+
+      <form class="input-strip" id="boardForm" aria-label="Choose the tokens">
+        <label for="presetSelect">Preset</label>
+        <select id="presetSelect"></select>
+        <label for="chainSelect">Chain</label>
+        <select id="chainSelect"></select>
+        <label for="tokensInput">Tokens</label>
+        <input id="tokensInput" autocomplete="off" spellcheck="false" placeholder="Token addresses, comma separated (or leave empty and set Top)">
+        <label for="topInput">Top</label>
+        <input id="topInput" class="narrow" type="number" min="1" max="50" placeholder="N">
+        <label for="protocolsInput">Revenue</label>
+        <input id="protocolsInput" class="slugs" autocomplete="off" spellcheck="false" placeholder="DefiLlama slugs (optional)">
+        <button class="primary-btn compact" type="submit">Open</button>
+        <span class="form-error" id="formError" role="alert"></span>
+      </form>
+
+      <div id="errorBox" class="banner" role="alert"></div>
+      <div id="startBox" class="banner info start-box" role="status"><span id="startText"></span><button class="primary-btn compact" id="startBtn" type="button">Load</button></div>
+
+      <main id="main">
+        <section class="card">
+          <div class="token-head">
+            <div>
+              <h2 class="board-title" id="boardTitle">Loading…</h2>
+              <p class="case-note" id="caseNote"></p>
+              <div class="source-line">
+                <span class="chip"><i class="mini-dot"></i><span id="lastUpdated">Waiting for data</span></span>
+                <span class="chip" id="modeChip"></span>
+              </div>
+            </div>
+            <div class="stat-row" id="boardStats"></div>
+          </div>
+        </section>
+
+        <section class="grid board-grid">
+          <article class="card">
+            <div class="card-title">
+              <div><strong>24h volume share</strong><h3>Where the board's volume trades</h3></div>
+            </div>
+            <div id="volumeBars" class="counter-list"></div>
+          </article>
+          <article class="card" id="revenueCard">
+            <div class="card-title">
+              <div><strong>Protocol revenue</strong><h3>DefiLlama, per protocol slug</h3></div>
+              <a class="endpoint-btn" href="https://defillama.com/fees" target="_blank" rel="noreferrer">DefiLlama</a>
+            </div>
+            <div id="revenueList" class="counter-list"></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="card-title">
+            <div><strong>Tokens</strong><h3 id="tableSub">Highest 24h volume first</h3></div>
+          </div>
+          <div class="table-wrap">
+            <table id="boardTable">
+              <thead><tr>
+                <th class="right">#</th>
+                <th>Token</th>
+                <th class="right">Price</th>
+                <th class="right">24h</th>
+                <th class="right">Vol 24h</th>
+                <th class="right">Liquidity</th>
+                <th class="right">V/L</th>
+                <th class="right">Market cap</th>
+                <th class="right">Trades 24h</th>
+                <th class="right rev-col">Revenue 24h</th>
+                <th class="right rev-col">Revenue 30d</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="scope-note"><b>V/L</b> = 24h volume ÷ liquidity. Rows above 200x, or with volume but no pool, are flagged and left out of the totals: that volume is churn, not tradable demand. <b>Revenue</b> is protocol revenue from DefiLlama, matched to a row by the token DefiLlama names for the protocol. <b>Limits</b>: <span id="limitsNote">up to 50 tokens or a top 50 per board; a board over 20 tokens reads from the Load button, a few an hour per visitor.</span> <span id="missingNote"></span></p>
+        </section>
+      </main>
+
+      <footer>
+        <span>Market data from <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data</a> (<code>/defi/v3/token/trade-data/multiple</code>, <code>/defi/v3/token/market-data/multiple</code>, <code>/defi/v3/token/meta-data/multiple</code>, <code>/defi/v3/token/list</code>) · <span id="footerChain"></span></span>
+        <span><a href="https://docs.birdeye.so/" target="_blank" rel="noreferrer">Birdeye Data docs</a></span>
+      </footer>
+    </div>
+
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

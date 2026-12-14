@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" id="metaDescription" content="Daily launches, graduations and volume for every Solana launchpad, measured token by token with Birdeye Data.">
+    <title>Launchpad Radar · launches, graduations and volume per launchpad · Birdeye Data</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=1">
+    <link rel="stylesheet" href="editorial.css?v=1">
+    <link rel="stylesheet" href="radar.css?v=3">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data API">
+          <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data" width="136" height="22">
+        </a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <span class="nav-product" id="navProduct">Launchpad Radar</span>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#today">Today</a>
+          <a href="#daily">Daily</a>
+          <a href="#stats">Stats</a>
+          <a href="#league">League</a>
+          <a href="#detail">Launchpad</a>
+          <a href="#chain">Chain</a>
+          <a href="#method">Method</a>
+        </nav>
+        <span class="live-pill" role="status" aria-live="polite"><i id="statusDot" class="dot loading" aria-hidden="true"></i><span id="statusText">Loading</span></span>
+        <a class="btn btn-primary" href="https://bds.birdeye.so/auth/sign-up?utm_source=deanlee&utm_medium=tool&utm_campaign=launchpad-radar&utm_id=diy" target="_blank" rel="noreferrer">Try Birdeye Data ↗</a>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <form class="input-bar" id="inputForm" aria-label="Choose a chain and a range of days">
+        <label for="presetSelect">Preset</label>
+        <select id="presetSelect"></select>
+        <label for="chainSelect">Chain</label>
+        <select id="chainSelect"></select>
+        <label for="fromInput">From (UTC)</label>
+        <input id="fromInput" type="date">
+        <label for="toInput">To</label>
+        <input id="toInput" type="date">
+        <button class="btn btn-secondary" type="submit">Build live</button>
+        <span class="input-hint" id="rangeHint"></span>
+        <span class="form-error" id="formError" role="alert"></span>
+      </form>
+      <p class="cap-note" id="capNote" hidden></p>
+      <div id="errorBox" class="banner" role="alert"></div>
+      <div id="noteBox" class="note-bar" role="status" aria-live="polite" hidden></div>
+
+      <section class="hero" aria-labelledby="heroTitle">
+        <span class="kicker-pill"><i aria-hidden="true"></i><span id="heroKicker">Every launchpad · Birdeye Data</span></span>
+        <h1 id="heroTitle">Launchpad Radar</h1>
+        <p class="lede" id="heroLede">Counts every token launched and graduated on each Solana launchpad, and adds up the volume its tokens trade.</p>
+        <div class="hero-meta" id="heroMeta"></div>
+      </section>
+
+      <div id="buildPanel" class="panel build-panel" hidden>
+        <h2 class="panel-title" id="buildTitle">Building the radar</h2>
+        <div class="build-bar" aria-hidden="true"><i id="buildBar"></i></div>
+        <p class="note" id="buildText"></p>
+        <button class="btn btn-primary build-start" id="buildStart" type="button" hidden>Start live build</button>
+      </div>
+
+      <div id="radar" hidden>
+        <section aria-label="Totals">
+          <div class="kpi-grid kpi-grid-5" id="kpis"></div>
+        </section>
+
+        <section class="section" id="today" aria-labelledby="todayTitle">
+          <div class="section-head">
+            <div>
+              <span class="kicker"><i aria-hidden="true"></i>Today</span>
+              <h2 id="todayTitle">Launchpads today</h2>
+              <p id="todayLede">Launches and graduations since 00:00 UTC, with each launchpad's rolling volume.</p>
+            </div>
+          </div>
+          <div class="pad-cards" id="padCards"></div>
+        </section>
+
+        <section class="section" id="daily" aria-labelledby="dailyTitle">
+          <div class="section-head">
+            <div>
+              <span class="kicker"><i aria-hidden="true"></i><span id="dailyKicker">Last 30 days</span></span>
+              <h2 id="dailyTitle">Daily activity by launchpad</h2>
+              <p id="dailyLede">Each bar is one complete UTC day, split by launchpad.</p>
+            </div>
+          </div>
+          <div class="panel chart-panel">
+            <div class="panel-bar controls-row">
+              <div class="seg" id="metricSeg" role="group" aria-label="Metric">
+                <button type="button" data-v="volume" aria-pressed="true">Volume</button>
+                <button type="button" data-v="launches" aria-pressed="false">Launches</button>
+                <button type="button" data-v="grads" aria-pressed="false">Graduations</button>
+              </div>
+              <div class="seg" id="modeSeg" role="group" aria-label="Scale">
+                <button type="button" data-v="abs" aria-pressed="true">Total</button>
+                <button type="button" data-v="share" aria-pressed="false">Share</button>
+              </div>
+              <div class="seg" id="grainSeg" role="group" aria-label="Grouping">
+                <button type="button" data-v="day" aria-pressed="true">Daily</button>
+                <button type="button" data-v="week" aria-pressed="false">Weekly</button>
+              </div>
+            </div>
+            <div class="legend" id="dailyLegend" aria-label="Launchpads"></div>
+            <div class="chart chart-main" id="dailyChart"></div>
+            <p class="note" id="dailyNote"></p>
+            <details class="table-view">
+              <summary>Table view</summary>
+              <div class="table-wrap table-wrap-short" id="dailyTable"></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section" id="stats" aria-labelledby="statsTitle">
+          <div class="section-head">
+            <div>
+              <span class="kicker"><i aria-hidden="true"></i>Windows</span>
+              <h2 id="statsTitle">Launchpad stats</h2>
+              <p id="statsLede">Launches and graduations count complete UTC days. Volume and trades are rolling, read when the snapshot was taken. Select a launchpad to open its detail.</p>
+            </div>
+            <div class="seg" id="windowSeg" role="group" aria-label="Window">
+              <button type="button" data-v="1" aria-pressed="false">1D</button>
+              <button type="button" data-v="7" aria-pressed="true">7D</button>
+              <button type="button" data-v="30" aria-pressed="false">30D</button>
+            </div>
+          </div>
+          <div class="panel panel-flush">
+            <div class="table-wrap table-wrap-auto">
+              <table id="statsTable">
+                <thead>
+                  <tr>
+                    <th scope="col">Launchpad</th>
+                    <th scope="col" class="right">Launches</th>
+                    <th scope="col" class="right">Graduated</th>
+                    <th scope="col" class="right">Grads / 100</th>
+                    <th scope="col" class="right">Volume</th>
+                    <th scope="col" class="right">Share</th>
+                    <th scope="col" class="right">Trades</th>
+                    <th scope="col" class="right">Tokens traded</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="note" id="statsNote"></p>
+        </section>
+
+        <section class="section" id="league" aria-labelledby="leagueTitle">
+          <div class="section-head">
+            <div>
+              <span class="kicker"><i aria-hidden="true"></i><span id="leagueKicker">Last 7 days</span></span>
+              <h2 id="leagueTitle">League table</h2>
+              <p id="leagueLede">The launches of the last week of the range, followed: how many graduated, still trade and broke out.</p>
+            </div>
+          </div>
+          <div class="panel panel-flush">
+            <div class="table-wrap table-wrap-auto">
+              <table id="leagueTable">
+                <thead>
+                  <tr>
+                    <th scope="col">Launchpad</th>
+                    <th scope="col" class="right">Created</th>
+                    <th scope="col" class="right">Graduated</th>
+                    <th scope="col" class="right">Still trading</th>
+                    <th scope="col" class="right">Breakouts</th>
+                    <th scope="col" class="right">Graduated %</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="note" id="leagueNote"></p>
+        </section>
+
+        <section class="section" id="detail" aria-labelledby="detailTitle">
+          <div class="section-head">
+            <div>
+              <span class="kicker"><i aria-hidden="true"></i>Launchpad</span>
+              <h2 id="detailTitle">Launchpad detail</h2>
+              <p id="detailLede"></p>
+            </div>
+            <label class="pad-pick">
+              <span>Launchpad</span>
+              <select id="padSelect"></select>
+            </label>
+          </div>
+          <div class="detail-grid">
+            <div class="panel">
+              <h3 class="panel-title">Last week's launches, followed</h3>
+              <div class="funnel" id="funnel"></div>
+              <p class="note" id="funnelNote"></p>
+            </div>
+            <div class="panel">
+              <h3 class="panel-title">Volume left out</h3>
+              <div id="excluded"></div>
+              <p class="note" id="excludedNote"></p>
+            </div>
+          </div>
+          <div class="panel panel-flush detail-table">
+            <div class="lb-bar"><h3 class="panel-title">Top tokens by 24h volume</h3><span class="lb-status" id="topStatus"></span></div>
+            <div class="table-wrap">
+              <table id="topTable">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Token</th>
+                    <th scope="col" class="right">Market cap</th>
+                    <th scope="col" class="right">Liquidity</th>
+                    <th scope="col" class="right">Holders</th>
+                    <th scope="col" class="right">Volume 1h</th>
+                    <th scope="col" class="right">Volume 24h</th>
+                    <th scope="col" class="right">24h</th>
+                    <th scope="col">Created (UTC)</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="detail-grid detail-grid-bottom">
+            <div class="panel panel-flush">
+              <div class="lb-bar"><h3 class="panel-title">Latest graduations</h3></div>
+              <div class="grad-list" id="gradList"></div>
+            </div>
+            <div class="panel" id="membersPanel">
+              <h3 class="panel-title" id="membersTitle">How this row is identified</h3>
+              <div id="members"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="chain" aria-labelledby="chainTitle">
+          <div class="section-head">
+            <div>
+              <span class="kicker"><i aria-hidden="true"></i>Last 90 days</span>
+              <h2 id="chainTitle">Chain backdrop</h2>
+              <p id="chainLede">Chain-wide trading, from Birdeye Data's blockchain metrics.</p>
+            </div>
+          </div>
+          <div class="chain-grid" id="chainGrid"></div>
+          <p class="note" id="chainNote"></p>
+        </section>
+
+        <section class="section" id="method" aria-labelledby="methodTitle">
+          <div class="section-head">
+            <div>
+              <span class="kicker"><i aria-hidden="true"></i>Method</span>
+              <h2 id="methodTitle">How it's counted</h2>
+              <p>Every number is measured from Birdeye Data token by token. Launchpads that share a rail are told apart by their own coin lists or their pool configs.</p>
+            </div>
+          </div>
+          <div class="panel" id="sources">
+            <dl class="source-grid" id="methodGrid"></dl>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer wrap">
+      <span id="footerText">Data: Birdeye Data.</span>
+      <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">birdeye.so/data-api ↗</a>
+    </footer>
+
+    <script src="access.js"></script>
+    <script src="inputs.js?v=1"></script>
+    <script src="app.js?v=3"></script>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liquidation Map Card · Birdeye Data</title>
+  <meta name="description" content="A live liquidation map card for any Hyperliquid perp market, refreshed every 5 seconds, with Birdeye Data.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090b0c'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%2300ffa3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar" data-chrome>
+      <a class="brand-link" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data API">
+        <img class="brand-logo" src="assets/birdeye-data-logo.svg" alt="Birdeye Data">
+      </a>
+      <div class="divider-v"></div>
+      <h1 id="pageTitle">Liquidation Map <span id="pageMarket"></span></h1>
+      <span class="status"><i id="statusDot" class="dot"></i><span id="statusText">Idle</span></span>
+      <button class="icon-btn" id="reloadBtn" title="Reload data" aria-label="Reload data">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+    </header>
+
+    <form class="market-form" id="marketForm" data-chrome aria-label="Choose a market">
+      <label for="presetSelect">Preset</label>
+      <select id="presetSelect"></select>
+      <label for="marketInput">or any market</label>
+      <input id="marketInput" autocomplete="off" spellcheck="false" placeholder="BTC, kPEPE, xyz:TSLA">
+      <button class="purge" type="submit">Open</button>
+      <span class="form-error" id="marketError" role="alert"></span>
+    </form>
+
+    <div id="errorBox" class="banner"></div>
+
+    <!-- The card: everything below is what an embed shows -->
+    <div class="grid">
+      <section class="card chart-card" aria-labelledby="cardTitle">
+        <div class="market-strip">
+          <div class="asset-head">
+            <div class="asset-info-wrap">
+              <div class="token-logo ant-logo" id="assetMark" aria-hidden="true">·</div>
+              <div class="asset-name">
+                <h2 id="cardTitle">Loading…</h2>
+                <p><span class="mono" id="assetSymbol"></span> on Hyperliquid</p>
+              </div>
+            </div>
+            <span class="chip compact-chip" id="liveChip" hidden><i class="mini-dot"></i>Live Perps</span>
+          </div>
+          <div class="stat-row" id="marketStats"></div>
+        </div>
+
+        <div class="chart-head">
+          <div>
+            <h2>Liquidation Heat Map</h2>
+            <p class="muted">Price-bucketed liquidation levels, USD notional · <span id="lastUpdated">Waiting for data</span></p>
+          </div>
+          <a class="data-cta chart-cta" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Access more perps data with Birdeye API</a>
+          <div class="seg" id="modeSeg">
+            <button data-mode="bucket" class="active">Bucket</button>
+            <button data-mode="cumulative">Cumulative</button>
+          </div>
+        </div>
+
+        <div class="chart-main-layout">
+          <div class="heatmap-wrap" id="heatmapWrap">
+            <canvas id="heatmapCanvas"></canvas>
+            <div class="tooltip" id="tooltip"></div>
+          </div>
+          <div class="chart-sidebar">
+            <div class="sidebar-title">
+              <strong>Liquidation Pressure</strong>
+              <h2>Risk Concentration</h2>
+            </div>
+            <div class="pressure" id="pressureBars"></div>
+          </div>
+        </div>
+
+        <div class="legend-row">
+          <div class="legend-items">
+            <span class="legend-item"><i class="swatch long"></i>Long liquidation below mark</span>
+            <span class="legend-item"><i class="swatch short"></i>Short liquidation above mark</span>
+            <span class="legend-item"><i class="swatch price"></i>Current price</span>
+          </div>
+          <span class="mono" id="bucketCount">0 buckets</span>
+        </div>
+      </section>
+    </div>
+
+    <footer data-chrome>
+      <span>Powered by <a class="footer-link" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data</a> · Hyperliquid perps. <span id="marketNote"></span></span>
+    </footer>
+  </div>
+  <script src="access.js"></script>
+  <script src="inputs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

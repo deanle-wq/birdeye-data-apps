@@ -1,0 +1,7 @@
+{
+  "default": "binance-sol-hot-wallet",
+  "presets": [
+    "binance-sol-hot-wallet",
+    "pumpfun-fee-to-kraken"
+  ]
+}

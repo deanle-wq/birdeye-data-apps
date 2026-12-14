@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Token profile and market data for any token: price, market cap, liquidity, holders, price chart, markets and security flags. Built on Birdeye Data.">
+    <title>Token Profile</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer"><img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data"></a>
+        <span class="product">Token Profile</span>
+        <span class="status" id="status">Ready</span>
+      </header>
+
+      <form class="controls" id="form" novalidate>
+        <label class="grow">Token address<input id="address" autocomplete="off" spellcheck="false" placeholder="token address"></label>
+        <label>Chain<select id="chain"></select></label>
+        <label>Preset<select id="preset"><option value="">(custom)</option></select></label>
+        <button id="load" type="submit">Load</button>
+      </form>
+
+      <div class="notice error" id="error" role="alert" hidden></div>
+      <div class="notice warn" id="warning" hidden></div>
+
+      <section id="result" hidden>
+        <div class="token-head">
+          <img id="logo" alt="">
+          <div>
+            <h1 id="name">Token</h1>
+            <div class="sub mono" id="caption"></div>
+            <div class="links" id="links"></div>
+          </div>
+        </div>
+
+        <div class="grid" id="stats"></div>
+
+        <div class="card" id="valuationCard" hidden>
+          <h2>Per-share view <span class="note" id="valuationNote"></span></h2>
+          <div class="grid" id="valuation"></div>
+        </div>
+
+        <div class="card">
+          <h2>Price <span class="note" id="chartNote"></span>
+            <span class="seg" id="ranges" role="group" aria-label="Chart range"></span>
+          </h2>
+          <svg class="chart" id="chart" viewBox="0 0 800 260" role="img" aria-label="Price chart"></svg>
+        </div>
+
+        <div class="card">
+          <h2>Security flags <span class="note" id="securityNote"></span></h2>
+          <div class="flags" id="flags"></div>
+        </div>
+
+        <div class="card">
+          <h2>Markets <span class="note" id="marketsNote"></span></h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pool</th><th>Source</th><th class="num">Liquidity</th><th class="num">24h volume</th></tr></thead>
+              <tbody id="markets"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer>Data: Birdeye Data API. Manual reload only. <span id="asOf"></span></footer>
+    </div>
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "id": "b20",
+  "label": "B20 on Base · top 10 by liquidity",
+  "inputs": {
+    "tokens": [
+      "0xB2000000000000000000007BF6D5cBb0E24cB301",
+      "0xB200000000000000000000231d6C1F1CE455ba32",
+      "0xb200000000000000000000Bf0548AB2ebD00bA5e",
+      "0xB2000000000000000000002b6A6984AbA4E17569",
+      "0xB2000000000000000000000Ee9988EDD75453501",
+      "0xb200000000000000000000B27A9Dc606e9DC8F01",
+      "0xB20000000000000000000033C22aB099bbF76001",
+      "0xB200000000000000000000E83d09CF068e06365c",
+      "0xB20000000000000000000031D0eC7257fDDfCF01",
+      "0xB2000000000000000000007cFd0C1d27Fa575201"
+    ],
+    "chain": "base",
+    "assets": [
+      "ETH",
+      "WETH",
+      "USDC",
+      "USDBC",
+      "USDT",
+      "DAI",
+      "CBBTC",
+      "CBETH",
+      "EURC"
+    ]
+  },
+  "display": {
+    "title": "B20 tokens on Base",
+    "note": "The ten deepest B20 tokens (Base's native token standard) in the original terminal's snapshot. Birdeye's exit-liquidity endpoint returns no value for B20 precompiles, so these cards use the pool estimate."
+  }
+}

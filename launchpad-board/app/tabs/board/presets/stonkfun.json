@@ -1,0 +1,15 @@
+{
+  "id": "stonkfun",
+  "label": "StonkFun on Solana",
+  "inputs": {
+    "list": "meme_list",
+    "chain": "solana",
+    "platform_ids": "6BwHHDg3u1854jC8PDLXvR4spTcLNaoBxLJNGC4nTESt,4E876qZTE9FJMrBzgVtBrSrzz2TLivB5Y5QXPjB4gZL7",
+    "max_tokens": 100
+  },
+  "display": {
+    "name": "StonkFun launchpad",
+    "unit": "StonkFun tokens",
+    "note": "StonkFun is a Raydium LaunchLab launchpad. Each LaunchLab pad has its own platform account; Birdeye's meme list carries it as platform_id and filters on it. StonkFun runs two. The type badge says whether the token left its bonding curve."
+  }
+}

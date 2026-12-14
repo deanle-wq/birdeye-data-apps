@@ -1,0 +1,7 @@
+{
+  "default": "backtest-sample",
+  "presets": [
+    "backtest-sample",
+    "trending-sample"
+  ]
+}

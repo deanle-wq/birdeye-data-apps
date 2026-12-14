@@ -1,0 +1,9 @@
+{
+  "id": "sato",
+  "label": "$SATO · bonding-curve token (Ethereum)",
+  "inputs": {
+    "address": "0x829f4B62EEBE12Af653b4dD4fFc480966F7d7f09",
+    "chain": "ethereum",
+    "range": "30D"
+  }
+}

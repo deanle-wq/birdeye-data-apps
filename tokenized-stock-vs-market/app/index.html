@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A tokenized stock against the stock's last market-hours price, bar by bar, including when the stock market is closed. All prices from Birdeye Data.">
+    <title>Tokenized Stock vs Market · Birdeye Data</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data API">
+          <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data" width="136" height="22">
+        </a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <span class="nav-product">Tokenized Stock vs Market</span>
+        <span class="live-pill"><i class="dot" id="statusDot" aria-hidden="true"></i><span id="statusText">Loading</span></span>
+        <button class="btn btn-secondary" id="reloadBtn" type="button">Reload</button>
+        <a class="btn btn-primary" href="https://bds.birdeye.so/auth/sign-up?utm_source=deanlee&utm_medium=tool&utm_campaign=tokenized-stock-vs-market&utm_id=diy" target="_blank" rel="noreferrer">Try Birdeye Data for free</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <form class="input-strip" id="inputForm" aria-label="Choose a stock token and its reference">
+        <label>Preset <select id="presetSelect"></select></label>
+        <label class="half">Chain <select id="chainSelect"></select></label>
+        <label class="grow">Stock token <input id="tokenInput" autocomplete="off" spellcheck="false" placeholder="Token address (0x… or Solana mint)"></label>
+        <label class="half">Ticker <input id="tickerInput" class="short" autocomplete="off" spellcheck="false" placeholder="NVDA"></label>
+        <label class="half">From (UTC) <input id="fromInput" class="date" autocomplete="off" spellcheck="false" placeholder="last 4 days"></label>
+        <label class="half">To (UTC) <input id="toInput" class="date" autocomplete="off" spellcheck="false" placeholder="now"></label>
+        <details class="more">
+          <summary title="Reference tokens, Hyperliquid perp, USD pool, chart marker">More</summary>
+          <div class="more-fields">
+            <label>Reference tokens <input id="peersInput" autocomplete="off" spellcheck="false" placeholder="auto, or chain:address,… or off"></label>
+            <label>Hyperliquid perp <input id="perpInput" autocomplete="off" spellcheck="false" placeholder="optional, e.g. xyz:NVDA"></label>
+            <label>USD pool (check) <input id="poolInput" autocomplete="off" spellcheck="false" placeholder="optional pool address"></label>
+            <label>Marker <input id="markerInput" autocomplete="off" spellcheck="false" placeholder="2026-11-08T20:12Z|label"></label>
+          </div>
+        </details>
+        <button class="btn btn-primary btn-sm" type="submit">Compare</button>
+        <span class="form-error" id="formError" role="alert"></span>
+      </form>
+
+      <div id="errorBox" class="banner" role="alert"></div>
+      <ul id="warnings" class="warnings"></ul>
+
+      <div id="main" hidden>
+        <section class="hero" aria-labelledby="heroTitle">
+          <span class="kicker-pill"><i aria-hidden="true"></i><span id="heroKicker"></span></span>
+          <h1 id="heroTitle">Loading…</h1>
+          <p class="lede" id="heroLede"></p>
+          <p class="addr"><code id="tokenAddr"></code> <a id="birdeyeLink" href="#" target="_blank" rel="noreferrer">Birdeye ↗</a></p>
+        </section>
+
+        <section class="kpi-grid" id="kpis" aria-label="Headline numbers"></section>
+
+        <section class="section" aria-labelledby="priceTitle">
+          <div class="section-head">
+            <div>
+              <span class="kicker">Price vs reference</span>
+              <h2 id="priceTitle">Token and stock, bar by bar</h2>
+              <p id="priceLede"></p>
+            </div>
+            <div class="legend" id="priceLegend" aria-label="Chart legend"></div>
+          </div>
+          <div class="panel chart-panel">
+            <div class="chart" id="priceChart" role="img" aria-label="Token price and reference price over the window"></div>
+          </div>
+        </section>
+
+        <section class="section" id="gapSection" aria-labelledby="gapTitle">
+          <div class="section-head">
+            <div>
+              <span class="kicker">Gap during closed hours</span>
+              <h2 id="gapTitle">Gap to the reference</h2>
+              <p id="gapLede"></p>
+            </div>
+            <div class="legend" id="gapLegend" aria-label="Chart legend"></div>
+          </div>
+          <div class="panel chart-panel">
+            <div class="chart" id="gapChart" role="img" aria-label="Gap between the token and the reference, in percent"></div>
+          </div>
+          <div class="panel panel-flush stretch-panel">
+            <div class="panel-bar"><h3>Each closed stretch, and how it reopened</h3><span class="chip" id="stretchCount"></span></div>
+            <div class="table-wrap" tabindex="0" aria-label="Closed stretches, scrollable">
+              <table id="stretchTable">
+                <thead><tr>
+                  <th scope="col">Closed (ET)</th><th class="right" scope="col">Length</th>
+                  <th class="right" scope="col">Reference at close</th><th class="right" scope="col">Token move</th>
+                  <th class="right" scope="col">Gap before reopen</th><th class="right" scope="col">Widest gap</th>
+                  <th class="right" scope="col">Reference at reopen</th><th class="right" scope="col">Matched the reference</th>
+                  <th class="right" scope="col">On-chain volume</th>
+                </tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="note note-pad" id="stretchNote"></p>
+          </div>
+        </section>
+
+        <section class="section" id="timelineSection" aria-labelledby="tlTitle">
+          <div class="section-head">
+            <div>
+              <span class="kicker">Stock tokens on the chain</span>
+              <h2 id="tlTitle">Stock tokens deployed on <span id="tlChain"></span></h2>
+              <p id="tlLede">Loading the registry…</p>
+              <p class="tl-job" id="tlJob" hidden>
+                <button class="btn btn-secondary btn-sm" id="tlJobBtn" type="button">Date more tokens</button>
+                <span id="tlJobNote"></span>
+              </p>
+            </div>
+            <div class="legend" aria-label="Chart legend">
+              <span><i class="key key-bar" aria-hidden="true"></i>New per day</span>
+              <span><i class="key key-cum" aria-hidden="true"></i>Total</span>
+            </div>
+          </div>
+          <div class="panel chart-panel">
+            <div class="chart" id="tlChart" role="img" aria-label="Stock tokens deployed per day and in total"></div>
+          </div>
+        </section>
+
+        <section class="section notes" aria-labelledby="methodTitle">
+          <h2 id="methodTitle" class="panel-title">Method and sources</h2>
+          <ul id="methodList"></ul>
+        </section>
+      </div>
+    </main>
+
+    <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data" width="120" height="20">
+        <span id="footerSource">On-chain prices from Birdeye Data. Research only, not financial advice.</span>
+      </div>
+    </footer>
+
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

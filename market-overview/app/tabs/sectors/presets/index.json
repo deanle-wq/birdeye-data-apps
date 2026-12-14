@@ -1,0 +1,9 @@
+{
+  "default": "solana-privacy",
+  "presets": [
+    "solana-privacy",
+    "top-volume",
+    "pools-trade",
+    "standard-reserve"
+  ]
+}

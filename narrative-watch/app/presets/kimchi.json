@@ -1,0 +1,37 @@
+{
+  "id": "kimchi",
+  "label": "Kimchi Watch: copies of $KIMCHI on Solana",
+  "inputs": {
+    "themes": [
+      {
+        "id": "kimchi",
+        "label": "Kimchi",
+        "words": [
+          "kimchi",
+          "aura final boss"
+        ],
+        "pattern": "kimchi|^\\s*aura final boss\\s+\\S*\\s*$"
+      }
+    ],
+    "start": "2026-10-20T23:00:15Z",
+    "baseline_days": 0,
+    "end": "2026-10-21T09:55:21Z",
+    "chains": [
+      "solana"
+    ],
+    "search_keywords": [
+      "kimchi"
+    ]
+  },
+  "copy": {
+    "title": "Kimchi Watch",
+    "headline": "How many Kimchi tokens followed $KIMCHI?",
+    "topic": "Kimchi tokens",
+    "topic_one": "Kimchi token",
+    "event": "the $KIMCHI launch",
+    "event_long": "the creation of $KIMCHI (Aura Final Boss)",
+    "marker": "$KIMCHI",
+    "disclaimer": "A token named Kimchi is not proof that it is linked to the original $KIMCHI team."
+  },
+  "registry": "presets/registries/kimchi.json"
+}

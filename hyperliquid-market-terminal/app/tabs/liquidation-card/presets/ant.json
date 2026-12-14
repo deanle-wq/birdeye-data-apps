@@ -1,0 +1,13 @@
+{
+  "id": "ant",
+  "label": "Anthropic (xyz:ANT)",
+  "inputs": {
+    "market": "xyz:ANT"
+  },
+  "display": {
+    "name": "Anthropic",
+    "pair": "ANT-USDC",
+    "mark": "A",
+    "note": "This map covers the perp market, not the Solana spot token that shares the ANT ticker."
+  }
+}

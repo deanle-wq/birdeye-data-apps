@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Label where any token sits in its cycle (FOMO, running, cooling off, dumping, basing, rugged or dead), and get an alert when a trending token changes phase. Powered by Birdeye Data.">
+    <title>Phase Watch · Birdeye Data</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#board">Skip to the tokens</a>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data API">
+          <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data" width="136" height="22">
+        </a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <span class="nav-product">Phase Watch</span>
+        <span class="live-pill" role="status" aria-live="polite"><i id="statusDot" class="dot loading" aria-hidden="true"></i><span id="statusText">Loading</span></span>
+        <a class="btn btn-primary" href="https://bds.birdeye.so/auth/sign-up?utm_source=deanlee&utm_medium=tool&utm_campaign=phase-watch&utm_id=diy" target="_blank" rel="noreferrer">Try Birdeye Data for free</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero" aria-labelledby="heroTitle">
+        <span class="kicker-pill"><i aria-hidden="true"></i><span id="heroKicker">Phase tags</span></span>
+        <h1 id="heroTitle">Phase Watch</h1>
+        <p class="lede">Each token's cycle phase, hour by hour, with what came next for <b>259 past pump.fun tokens</b> in the same phase.</p>
+        <div class="view-switch" role="tablist" aria-label="View">
+          <button type="button" role="tab" id="tabTag" data-view="tag" aria-selected="false" aria-controls="tagForm">Tag a token</button>
+          <button type="button" role="tab" id="tabFeed" data-view="feed" aria-selected="false" aria-controls="feedForm">Alert feed</button>
+        </div>
+        <div class="hero-meta">
+          <span class="chip"><i class="sw sw-green" aria-hidden="true"></i><span id="lastUpdated">Waiting for data</span></span>
+          <span class="chip mono" id="scopeChip"></span>
+          <span class="chip mono" id="chainChip"></span>
+        </div>
+      </section>
+
+      <!-- ===== INPUTS ===== -->
+      <section class="panel input-panel" aria-label="Inputs">
+        <div class="input-head">
+          <label class="field field-preset"><span>Preset</span><select id="presetSelect"></select></label>
+        </div>
+        <form id="tagForm" class="input-form" role="tabpanel" aria-labelledby="tabTag" hidden novalidate>
+          <label class="field field-wide"><span>Token addresses (up to 10, comma or new line)</span>
+            <textarea id="tagTokens" rows="3" spellcheck="false" autocomplete="off" placeholder="Token address, one per line"></textarea></label>
+          <label class="field"><span>Chain</span><select id="tagChain" class="chain-select"></select></label>
+          <label class="field"><span>Phase changes, last hours</span><input id="tagHours" type="text" inputmode="numeric" autocomplete="off"></label>
+          <button class="btn btn-primary" type="submit">Tag tokens</button>
+        </form>
+        <form id="feedForm" class="input-form" role="tabpanel" aria-labelledby="tabFeed" hidden novalidate>
+          <label class="field"><span>Chain</span><select id="feedChain" class="chain-select"></select></label>
+          <label class="field"><span>Min market cap</span><input id="feedMin" type="text" autocomplete="off" placeholder="100K"></label>
+          <label class="field"><span>Max market cap</span><input id="feedMax" type="text" autocomplete="off" placeholder="50M"></label>
+          <label class="field"><span>Min liquidity</span><input id="feedLiq" type="text" autocomplete="off" placeholder="10K"></label>
+          <label class="field"><span>Phase changes, last hours</span><input id="feedHours" type="text" inputmode="numeric" autocomplete="off"></label>
+          <button class="btn btn-primary" type="submit">Build feed</button>
+        </form>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <p class="form-note" id="capNote">Builds start only from these buttons. A feed build reads both trending lists (top 50 each) and 30 days of candles per token in range, about 185 Birdeye calls; filters are rounded to 2 significant figures, so a nearby range reuses a build. A tag run takes at most 10 tokens, 4 reads each. Runs that read new data are limited to a few an hour per visitor.</p>
+      </section>
+
+      <div id="buildBox" class="banner build-box" role="status"><span id="buildText"></span> <button class="btn btn-primary btn-sm" id="buildBtn" type="button">Build</button></div>
+      <div id="errorBox" class="banner" role="alert"><span id="errorText"></span> <button class="btn btn-secondary btn-sm" id="retryBtn" type="button" hidden>Try again</button></div>
+      <p class="note" id="failedNote" hidden></p>
+
+      <section class="kpi-grid kpi-grid-5" id="kpis" aria-label="Phase counts"></section>
+
+      <!-- ===== ALERTS ===== -->
+      <section class="section" id="alerts" aria-labelledby="alertsTitle">
+        <div class="section-head">
+          <div>
+            <span class="kicker"><i aria-hidden="true"></i><span id="alertsKicker">Alerts</span></span>
+            <h2 id="alertsTitle">Phase changes</h2>
+            <p id="alertsLede">A token shows up here when it moves into a new phase and stays there for two closed hours. FOMO and rugs show up at once.</p>
+          </div>
+          <div class="filter-row" id="alertFilters" role="group" aria-label="Filter phase changes by risk"></div>
+        </div>
+        <div class="panel panel-flush">
+          <ol class="alert-list" id="alertList"></ol>
+          <div class="list-foot"><button class="btn btn-secondary btn-sm" id="alertMore" type="button" hidden>Show more</button></div>
+        </div>
+      </section>
+
+      <!-- ===== BOARD ===== -->
+      <section class="section" id="board" aria-labelledby="boardTitle">
+        <div class="section-head">
+          <div>
+            <span class="kicker"><i aria-hidden="true"></i>Board</span>
+            <h2 id="boardTitle">Tokens by phase</h2>
+            <p id="boardLede">Sorted by risk. Open a card to see its 30-day chart with every phase marked.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="filter-row" id="familyFilters" role="group" aria-label="Filter tokens by phase"></div>
+          <div class="filter-row" id="groupFilters" role="group" aria-label="Filter tokens by market cap"></div>
+        </div>
+        <div class="card-grid" id="cards"></div>
+        <p class="note" id="boardNote"></p>
+      </section>
+
+      <!-- ===== METHOD ===== -->
+      <section class="section" id="method" aria-labelledby="methodTitle">
+        <div class="section-head">
+          <div>
+            <span class="kicker"><i aria-hidden="true"></i>Method</span>
+            <h2 id="methodTitle">Phase rules</h2>
+            <p>Hourly bars built from Birdeye 15-minute candles. Every rule uses only the hours up to now, so the same rules ran on past tokens to measure what came next.</p>
+          </div>
+        </div>
+        <div class="panel panel-flush">
+          <div class="table-wrap table-wrap-auto" tabindex="0" aria-label="Phase rules and backtest results, scrollable">
+            <table class="table-compact" id="ruleTable">
+              <thead><tr>
+                <th scope="col">Phase</th><th scope="col">Rule (first match wins, top to bottom)</th>
+                <th class="right" scope="col">Hours in sample</th><th class="right" scope="col">Halved within 24h</th><th class="right" scope="col">Dead after 72h</th><th class="right" scope="col">Doubled within 72h</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="note note-pad" id="ruleNote"></p>
+        </div>
+        <div class="panel panel-flush flag-panel">
+          <div class="table-wrap table-wrap-auto" tabindex="0" aria-label="Flags and their backtest results, scrollable">
+            <table class="table-compact" id="flagTable">
+              <thead><tr>
+                <th scope="col">Flag</th><th scope="col">Rule</th>
+                <th class="right" scope="col">Halved within 24h, with flag</th><th class="right" scope="col">Without flag</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SOURCES ===== -->
+      <section class="section two-col" id="sources" aria-labelledby="sourcesTitle">
+        <div class="panel cta-panel panel-glow">
+          <span class="kicker"><i aria-hidden="true"></i>Built on Birdeye Data</span>
+          <h2 id="sourcesTitle">Birdeye Data endpoints</h2>
+          <p id="sourcesLede"></p>
+          <div id="endpointLines"></div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://bds.birdeye.so/auth/sign-up?utm_source=deanlee&utm_medium=tool&utm_campaign=phase-watch&utm_id=diy" target="_blank" rel="noreferrer">Get a free API key</a>
+            <a class="btn btn-secondary" href="https://docs.birdeye.so/" target="_blank" rel="noreferrer">Read the docs</a>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">What is counted</h3>
+          <dl class="source-grid">
+            <dt>Tokens</dt><dd id="scopeText">N/A</dd>
+            <dt>Not labelled</dt><dd id="skippedText">N/A</dd>
+            <dt>Waves</dt><dd>A wave starts when price rises 100% from a confirmed low, and ends when it falls 50% from the wave's peak.</dd>
+            <dt>Market cap</dt><dd id="mcapText">N/A</dd>
+            <dt>Backtest</dt><dd id="backtestText">N/A</dd>
+            <dt>Snapshot</dt><dd id="snapshotTime">N/A</dd>
+          </dl>
+          <p class="note"><b>Limits:</b> the rules were backtested on Solana pump.fun tokens up to 90 days old. Other chains get the same rules, untested. Older tokens get a label from their last 30 days and no odds. The odds describe what happened to past tokens, not a forecast for this one. The LP check has not been backtested. Not financial advice.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <span>Built to showcase <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data</a>: trending lists, 15-minute candles and liquidity history.</span>
+      <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data API ↗</a>
+    </footer>
+
+    <dialog class="detail" id="detail" aria-labelledby="detailCoin">
+      <div class="detail-head">
+        <div class="coin" id="detailCoin"></div>
+        <button class="icon-btn" id="detailClose" type="button" aria-label="Close" autofocus>×</button>
+      </div>
+      <div class="detail-body">
+        <p class="detail-reason" id="detailReason"></p>
+        <div class="legend" id="detailLegend"></div>
+        <div class="chart" id="detailChart" role="img"></div>
+        <div class="tooltip" id="detailTip" role="status" aria-live="polite"></div>
+        <h3 class="panel-title detail-sub">Phase history, last 30 days</h3>
+        <div class="table-wrap table-wrap-short" tabindex="0" aria-label="Phase history, scrollable">
+          <table class="table-compact" id="runTable">
+            <thead><tr><th scope="col">From</th><th scope="col">Phase</th><th scope="col">Wave</th><th class="right" scope="col">Hours</th><th class="right" scope="col">Market cap, start → end</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

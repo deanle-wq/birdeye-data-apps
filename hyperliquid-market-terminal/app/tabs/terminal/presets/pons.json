@@ -1,0 +1,14 @@
+{
+  "id": "pons",
+  "label": "Pons (PONS)",
+  "inputs": {
+    "market": "PONS"
+  },
+  "display": {
+    "name": "Pons",
+    "market": "PONS / USDC",
+    "description": "Live PONS perpetual futures intelligence on Hyperliquid",
+    "mark": "P",
+    "logo": ""
+  }
+}

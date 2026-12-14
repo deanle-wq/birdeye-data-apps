@@ -1,0 +1,24 @@
+{
+  "id": "backtest-sample",
+  "view": "tag",
+  "label": "Tag a token: mihao, BLOB, DESSA",
+  "description": "Three pump.fun tokens from the 259-token backtest, from the library preset lib/phase-tags/presets/backtest-sample.json. Their raw 15-minute candles are the library's test fixtures.",
+  "inputs": {
+    "chain": "solana",
+    "tokens": [
+      {
+        "address": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+        "label": "mihao"
+      },
+      {
+        "address": "8s11PkgQt4ZzdZ7oo84hK5t9HG1EvdgAjcg4W7Lpump",
+        "label": "BLOB"
+      },
+      {
+        "address": "npz2FhoufQ7pKqhGpaipYWacrAkidyW2yDpVWSvpump",
+        "label": "DESSA"
+      }
+    ],
+    "hours": 48
+  }
+}

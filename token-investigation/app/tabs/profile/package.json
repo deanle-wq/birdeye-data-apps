@@ -1,0 +1,15 @@
+{
+  "name": "token-profile",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Token profile and market data for any token: overview, price chart, markets, holder count and security flags, on Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

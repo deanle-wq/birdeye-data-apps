@@ -1,0 +1,15 @@
+{
+  "name": "wallet-watch-together",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Tokens several wallets bought, who was first, and who followed, with Birdeye Data.",
+  "scripts": {
+    "dev": "PORT=${PORT:-3114} node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

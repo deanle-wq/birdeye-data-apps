@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Do the first buyers of a token still hold? First N minutes or first N wallets, live from Birdeye Data.">
+    <title>Early Buyers</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer"><img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data"></a>
+        <span class="status" id="status"><i></i><span id="statusText">Ready</span></span>
+      </header>
+
+      <form class="console" id="form" novalidate>
+        <label class="field grow">
+          <span>Token address</span>
+          <input id="address" name="address" autocomplete="off" spellcheck="false" placeholder="Token address">
+        </label>
+        <label class="field">
+          <span>Chain</span>
+          <select id="chain" name="chain">
+            <option value="solana">Solana</option>
+            <option value="bsc">BNB Chain</option>
+            <option value="base">Base</option>
+            <option value="ethereum">Ethereum</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Early buyers</span>
+          <select id="mode" name="mode">
+            <option value="minutes">First N minutes</option>
+            <option value="wallets">First N wallets</option>
+          </select>
+        </label>
+        <label class="field narrow">
+          <span>N</span>
+          <input id="n" name="n" type="number" inputmode="numeric" min="1" max="100">
+        </label>
+        <label class="field">
+          <span>Preset</span>
+          <select id="preset" name="preset"></select>
+        </label>
+        <button class="button" id="submit" type="submit">Check buyers</button>
+      </form>
+      <p class="message" id="message" hidden></p>
+
+      <section class="head" id="head" hidden>
+        <img id="logo" alt="" hidden>
+        <div>
+          <h1 id="title">Early buyers</h1>
+          <p class="lede" id="lede"></p>
+        </div>
+      </section>
+
+      <section class="panel" id="summaryPanel" hidden>
+        <div class="tiles wide" id="tiles"></div>
+        <div class="bar" id="bar" aria-label="Wallets by status"></div>
+        <ul class="legend" id="legend"></ul>
+        <ul class="notes" id="notes"></ul>
+      </section>
+
+      <section class="panel" id="tablePanel" hidden>
+        <div class="panel-head">
+          <h2>Every early buyer</h2>
+          <select id="filter" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="added">Added more</option>
+            <option value="holding">Holding</option>
+            <option value="trimmed">Trimmed</option>
+            <option value="exited">Exited</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Wallet</th><th>First buy</th><th class="right">Buys</th><th class="right">Bought</th><th class="right">Supply</th><th class="right">Holds now</th><th class="right">Supply</th><th>Status</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Data: <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data</a> · <code>/defi/token_creation_info</code>, <code>/defi/v3/token/txs</code>, <code>/wallet/v2/balance-change</code>, <code>/defi/token_overview</code><span id="rpcNote"></span></span>
+        <span id="captured"></span>
+      </footer>
+    </div>
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "id": "b20",
+  "label": "B20 on Base",
+  "inputs": {
+    "list": "token_list",
+    "chain": "base",
+    "prefixes": "0xb200000000000000,0xb201000000000000",
+    "pages": 10,
+    "vol_floor": 250,
+    "max_tokens": 300,
+    "type_rules": "0xb201:Stablecoin",
+    "default_type": "Asset"
+  },
+  "display": {
+    "name": "B20 tokens on Base",
+    "unit": "B20 tokens",
+    "note": "B20 is Base's native token standard (Beryl upgrade, live 2026-06-25). B20 tokens are precompiles with a vanity address: 0xb2, a type byte (00 asset, 01 stablecoin), then a run of zeros. The board keeps those addresses from Birdeye's token list ranked by 24h volume."
+  }
+}

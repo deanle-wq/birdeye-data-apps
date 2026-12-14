@@ -1,0 +1,18 @@
+{
+  "id": "pumpfun-fee-to-kraken",
+  "label": "Pump.fun fee wallet, SOL to Kraken, clock",
+  "inputs": {
+    "wallet": "62qc2CNXwrYqQScmEdiZFFAnJR262PxWEuNQtxfafNgV",
+    "direction": "out",
+    "token": "SOL",
+    "hours": 1440,
+    "destination": "Kraken",
+    "gap": 24,
+    "exclude": "",
+    "title": "Pump.fun fee wallet to Kraken"
+  },
+  "display": {
+    "eyebrow": "Pump.fun fee wallet · Solana",
+    "lede": "SOL sent from one of Pump.fun's fee wallets to addresses Birdeye labels Kraken, how long since the last batch, and the SOL still in the wallet."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "default": "tcc",
+  "presets": [
+    "tcc"
+  ]
+}

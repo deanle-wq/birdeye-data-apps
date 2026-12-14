@@ -1,0 +1,55 @@
+{
+  "id": "anthropic-prestocks",
+  "label": "Coins paired with Anthropic PreStocks (ANTHROPIC)",
+  "inputs": {
+    "quote": "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw",
+    "chain": "solana",
+    "quote_side_only": true,
+    "themes": [],
+    "search_keywords": [],
+    "since": "2026-09-01",
+    "milestone": {
+      "at": "2026-10-19T00:00:00Z",
+      "label": "Pump.fun added PreStocks pairs on 19 Oct"
+    },
+    "events": [
+      {
+        "at": "2026-10-19T00:00:00Z",
+        "label": "Pump.fun PreStocks",
+        "scale": "days"
+      },
+      {
+        "at": "2026-11-18T23:29:00Z",
+        "label": "IPO priced",
+        "scale": "both"
+      },
+      {
+        "at": "2026-11-19T14:30:00Z",
+        "label": "Nasdaq open",
+        "scale": "both"
+      }
+    ],
+    "baselines": [
+      {
+        "id": "ipo",
+        "at": "2026-11-18T23:29:00Z",
+        "label": "Since the IPO was priced",
+        "short": "IPO priced 18 Nov 23:29 UTC"
+      },
+      {
+        "id": "open",
+        "at": "2026-11-19T14:30:00Z",
+        "label": "Since Nasdaq opened",
+        "short": "Nasdaq open 19 Nov 14:30 UTC"
+      }
+    ]
+  },
+  "copy": {
+    "title": "Anthropic Pair Watch",
+    "headline_pre": "Every coin paired with",
+    "headline": "Anthropic",
+    "about": "ANTHROPIC here is Anthropic PreStocks, a pre-IPO token on Solana that Raydium LaunchLab and Pump.fun let launchers pair against. The IPO was priced at $83 on 18 Nov 2026, and Nasdaq ANT opened on 19 Nov. PreStocks give price exposure only, not Anthropic shares.",
+    "themes_note": "",
+    "disclaimer": "PreStocks give price exposure only, not Anthropic shares. On-chain facts only, not financial advice."
+  }
+}

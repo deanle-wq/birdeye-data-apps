@@ -1,0 +1,15 @@
+{
+  "name": "tokenized-stock-vs-market",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "A tokenized stock against the stock's last market-hours price, including while the stock market is closed, on Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

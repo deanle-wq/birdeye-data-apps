@@ -1,0 +1,92 @@
+{
+  "app": {
+    "id": "wallet-watch",
+    "name": "Wallet Watch",
+    "tagline": "One wallet or a list of wallets: flows, holdings, PnL, new buys, shared buys, dev history."
+  },
+  "input": {
+    "name": "wallet",
+    "label": "Wallet or wallet list",
+    "placeholder": "one address, or several separated by commas",
+    "note": "Flow and Bought together read a lot of trades, so they start from their own button: open the tab, then press Load flow or Find shared buys."
+  },
+  "tabs": [
+    {
+      "id": "flow",
+      "label": "Flow",
+      "summary": "Money in and out of one wallet, with a clock to a destination.",
+      "dir": "tabs/flow",
+      "port": 3110,
+      "start": "node server.mjs",
+      "url": "tabs/flow/",
+      "params": {
+        "wallet": "wallet"
+      },
+      "single": "solana",
+      "start_note": "Press Load flow to read a new wallet."
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "summary": "Holdings and net worth per wallet and combined.",
+      "dir": "tabs/portfolio",
+      "port": 3111,
+      "start": "node server.mjs",
+      "url": "tabs/portfolio/",
+      "params": {
+        "wallet": "wallets"
+      }
+    },
+    {
+      "id": "pnl",
+      "label": "PnL by token",
+      "summary": "Realized and unrealized PnL per token for one wallet.",
+      "dir": "tabs/pnl",
+      "port": 3112,
+      "start": "node server.mjs",
+      "url": "tabs/pnl/",
+      "params": {
+        "wallet": "wallet"
+      },
+      "single": true
+    },
+    {
+      "id": "new-buys",
+      "label": "New buys",
+      "summary": "New buys across a wallet list.",
+      "dir": "tabs/new-buys",
+      "port": 3113,
+      "start": "node server.mjs",
+      "url": "tabs/new-buys/",
+      "params": {
+        "wallet": "wallets"
+      }
+    },
+    {
+      "id": "together",
+      "label": "Bought together",
+      "summary": "Tokens several wallets bought, who was first, and who followed.",
+      "dir": "tabs/together",
+      "port": 3114,
+      "start": "node server.mjs",
+      "url": "tabs/together/",
+      "params": {
+        "wallet": "wallets"
+      },
+      "start_note": "Press Find shared buys to read new wallets."
+    },
+    {
+      "id": "dev",
+      "label": "Dev wallet",
+      "summary": "Every token a dev wallet created and how each one ended.",
+      "dir": "tabs/dev",
+      "port": 3115,
+      "start": "node server.mjs",
+      "url": "tabs/dev/",
+      "params": {
+        "wallet": "wallet"
+      },
+      "single": "solana"
+    }
+  ]
+}

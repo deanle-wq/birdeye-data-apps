@@ -1,0 +1,38 @@
+{
+  "app": {
+    "id": "hyperliquid-market-terminal",
+    "name": "Hyperliquid Market Terminal",
+    "tagline": "Any Hyperliquid perp market: price, open interest, big positions and the liquidation map."
+  },
+  "input": {
+    "name": "market",
+    "label": "Market",
+    "placeholder": "BTC, kPEPE, xyz:TSLA"
+  },
+  "tabs": [
+    {
+      "id": "terminal",
+      "label": "Market terminal",
+      "summary": "Liquidation heatmap over 5-minute candles, position tape, top traders, wallet lookup.",
+      "dir": "tabs/terminal",
+      "port": 3150,
+      "start": "node server.mjs",
+      "url": "tabs/terminal/",
+      "params": {
+        "market": "market"
+      }
+    },
+    {
+      "id": "liquidation-card",
+      "label": "Liquidation map card",
+      "summary": "One embeddable liquidation map card, refreshed every 5 s.",
+      "dir": "tabs/liquidation-card",
+      "port": 3151,
+      "start": "node server.mjs",
+      "url": "tabs/liquidation-card/",
+      "params": {
+        "market": "market"
+      }
+    }
+  ]
+}

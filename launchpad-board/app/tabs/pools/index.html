@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Pool Monitor: every pool of one token, with liquidity, 24h volume and price per pool, from Birdeye Data.">
+    <title>Pool Monitor · Birdeye Data</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js" integrity="sha384-zYPBGXwO4633CABX/5Spf6emCKUJCfoOkhOMYyxMsatqQZPnDblmmOewfjsIVWCM" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <a class="brand-link" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data API">
+          <img class="brand-logo" src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data">
+        </a>
+        <div class="divider-v"></div>
+        <h1>Pool Monitor <span id="pageToken"></span></h1>
+        <span class="status"><i id="statusDot" class="dot"></i><span id="statusText">Loading</span></span>
+        <button class="secondary-btn compact" id="reloadBtn" type="button">Reload</button>
+        <a class="primary-btn compact" href="https://bds.birdeye.so/auth/sign-up?utm_source=deanlee&utm_medium=tool&utm_campaign=pool-monitor&utm_id=diy" target="_blank" rel="noreferrer">Try Birdeye Data for free</a>
+      </header>
+
+      <form class="input-strip" id="tokenForm" aria-label="Choose a token">
+        <label for="presetSelect">Preset</label>
+        <select id="presetSelect"></select>
+        <label for="chainSelect">Chain</label>
+        <select id="chainSelect"></select>
+        <label for="tokenInput">Token</label>
+        <input id="tokenInput" autocomplete="off" spellcheck="false" placeholder="Token address (0x… or Solana mint)">
+        <button class="primary-btn compact" type="submit">Open</button>
+        <span class="form-error" id="formError" role="alert"></span>
+      </form>
+
+      <div id="errorBox" class="banner" role="alert"></div>
+
+      <main id="main">
+        <section class="card">
+          <div class="token-head">
+            <div>
+              <div class="asset-primary">
+                <div class="chain-mark" id="tokenMark" aria-hidden="true">·</div>
+                <div class="asset-name">
+                  <h2 id="tokenTitle">Loading…</h2>
+                  <p><span id="chainLabel"></span> · <code id="tokenAddr"></code></p>
+                </div>
+              </div>
+              <p class="case-note" id="caseNote"></p>
+              <div class="source-line">
+                <span class="chip"><i class="mini-dot"></i><span id="lastUpdated">Waiting for data</span></span>
+                <a id="explorerLink" class="endpoint-btn" href="#" target="_blank" rel="noreferrer" hidden>Explorer ↗</a>
+                <a id="birdeyeLink" class="endpoint-btn" href="#" target="_blank" rel="noreferrer">Birdeye ↗</a>
+              </div>
+            </div>
+            <div class="stat-row" id="poolStats"></div>
+          </div>
+        </section>
+
+        <section class="grid pool-grid">
+          <article class="card">
+            <div class="card-title">
+              <div><strong>Liquidity by pair asset</strong><h3>What the token trades against</h3></div>
+              <a class="endpoint-btn" href="https://docs.birdeye.so/reference/get-defi-v2-markets" target="_blank" rel="noreferrer">Markets</a>
+            </div>
+            <div id="poolCounters" class="counter-list"></div>
+            <p class="scope-note">Share of the listed pools' liquidity, grouped by the other asset in each pair. Native-coin pairs (ETH, SOL, BNB) usually mean a trading market; stablecoin pairs mean payment or stable routes.</p>
+          </article>
+          <article class="card chart-card">
+            <div class="card-title">
+              <div><strong>Price &amp; volume · <span id="chartDays">7</span>d</strong><h3>Hourly close and approximate USD volume</h3></div>
+              <a class="endpoint-btn" href="https://docs.birdeye.so/reference/get-defi-ohlcv" target="_blank" rel="noreferrer">OHLCV</a>
+            </div>
+            <div class="chart-wrap"><canvas id="priceChart"></canvas><div class="chart-empty" id="chartEmpty" hidden></div></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="card-title">
+            <div><strong>Pools</strong><h3 id="poolTableSub">Deepest pools first</h3></div>
+          </div>
+          <div class="table-wrap">
+            <table id="poolTable">
+              <thead><tr>
+                <th class="right">#</th>
+                <th>Pool</th>
+                <th class="venue-col">Venue</th>
+                <th class="right">Price in pool</th>
+                <th class="right">Liquidity</th>
+                <th class="right">Vol 24h</th>
+                <th class="right">Turn</th>
+                <th class="right">Trades 24h</th>
+                <th class="right">Traders 24h</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="scope-note"><b>Price in pool</b> = what one token buys of the pair asset in that pool; pools that drift apart from each other show where price is thin. <b>Turn</b> = 24h volume ÷ pool liquidity (higher = faster churn, but thin liquidity means more slippage). <span id="venueNote"></span></p>
+        </section>
+      </main>
+
+      <footer>
+        <span>Pool data from <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data</a> (<code>/defi/v2/markets</code>, <code>/defi/ohlcv</code>) · <span id="footerChain"></span></span>
+        <span><a href="https://docs.birdeye.so/" target="_blank" rel="noreferrer">Birdeye Data docs</a></span>
+      </footer>
+    </div>
+
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

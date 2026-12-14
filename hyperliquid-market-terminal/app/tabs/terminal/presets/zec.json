@@ -1,0 +1,14 @@
+{
+  "id": "zec",
+  "label": "Zcash (ZEC)",
+  "inputs": {
+    "market": "ZEC"
+  },
+  "display": {
+    "name": "Zcash",
+    "market": "ZEC / USDC",
+    "description": "Live ZEC perpetual futures intelligence on Hyperliquid",
+    "mark": "Z",
+    "logo": "https://z.cash/wp-content/uploads/2023/11/Brandmark-Yellow.svg"
+  }
+}

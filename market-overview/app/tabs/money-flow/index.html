@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Money Flow: smart money, KOL and whale flow into one Solana token, live from Birdeye Data.">
+    <title>Money Flow · Birdeye Data</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logos/Birdeye_Data_Logomark_Light.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <a class="brand-link" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data API">
+          <img class="brand-logo" src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="Birdeye Data">
+        </a>
+        <div class="divider-v"></div>
+        <h1>Money Flow <span id="pageToken"></span></h1>
+        <span class="status"><i id="statusDot" class="dot"></i><span id="statusText">Loading</span></span>
+        <button class="secondary-btn compact" id="reloadBtn" type="button">Reload</button>
+        <a class="primary-btn compact" href="https://bds.birdeye.so/auth/sign-up?utm_source=deanlee&utm_medium=tool&utm_campaign=money-flow&utm_id=diy" target="_blank" rel="noreferrer">Try Birdeye Data for free</a>
+      </header>
+
+      <form class="input-strip" id="tokenForm" aria-label="Choose a token">
+        <label for="presetSelect">Preset</label>
+        <select id="presetSelect"></select>
+        <label for="addressInput">Token</label>
+        <input id="addressInput" autocomplete="off" spellcheck="false" placeholder="Solana token address">
+        <label for="tokensInput">Batch</label>
+        <input id="tokensInput" class="wide" autocomplete="off" spellcheck="false" placeholder="Up to 20 Solana token addresses, comma separated">
+        <button class="primary-btn compact" type="submit">Open</button>
+        <span class="form-error" id="formError" role="alert"></span>
+      </form>
+
+      <div id="errorBox" class="banner" role="alert"></div>
+
+      <main id="main">
+        <section class="card">
+          <div class="asset-primary">
+            <div class="chain-mark" id="tokenMark" aria-hidden="true">·</div>
+            <div class="asset-name">
+              <h2 id="tokenTitle">Loading…</h2>
+              <p>Solana · <code id="tokenAddr"></code></p>
+            </div>
+          </div>
+          <p class="case-note" id="caseNote"></p>
+        </section>
+
+        <section class="mf-grid" id="cards"></section>
+      </main>
+
+      <footer>
+        <span>Money flow from <a href="https://birdeye.so/data-api" target="_blank" rel="noreferrer">Birdeye Data</a> on Solana: <code>/defi/v3/token/money-flow</code>, <code>includes=money_flow</code> on Token Overview and Trade Data, <code>/token/v1/wallet-tags-tracker</code>, <code>/smart-money/v1/token/list</code>.</span>
+        <span><a href="https://docs.birdeye.so/" target="_blank" rel="noreferrer">Birdeye Data docs</a></span>
+      </footer>
+    </div>
+
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

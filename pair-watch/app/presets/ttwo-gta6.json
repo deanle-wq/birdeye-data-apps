@@ -1,0 +1,114 @@
+{
+  "id": "ttwo-gta6",
+  "label": "GTA VI coins paired with Take-Two (TTWO)",
+  "inputs": {
+    "quote": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo",
+    "chain": "solana",
+    "themes": [
+      {
+        "id": "coin",
+        "label": "In-game coins",
+        "note": "Named after a coin or currency from GTA VI: DacityCoin (AudaCity's coin, on the stunt plane in the 15 Oct launch trailer) and the coins traders tied to launch-day footage, such as Apocrycoin, Buncoin, Yukoncoin and Fleeca.",
+        "pattern": "dacity|auda ?city|audatitty|datitty|apocry|apcry|bun ?coin|doubloon|fleeca|cash ?parrot|vice city dollar|^[a-z]{3,14} ?coin$|^[a-z ]{3,20} dollar$"
+      },
+      {
+        "id": "cast",
+        "label": "Characters",
+        "note": "Named after a character, NPC or animal: Lucia, Jason Duval, Big Guy the dog, Hugh Johnson, Mabel the cat, Nadja the Iguana and others.",
+        "pattern": "lucia|jason|duval|caminos|\\bcal hampton|boobie|dre.?quan|dimez|\\braul\\b|bautista|heder|mabel|hugh johnson|sherrick|eddie acosta|tom[aá]s|dolores|\\bclive\\b|nadja|macca|gator|big guy|\\bniko\\b|trevor|franklin|vercetti|lester|^koda$|^billy$|^mandy$|^rocco$|crypto (bro|guy)|stuntman|doug the frog"
+      },
+      {
+        "id": "gta",
+        "label": "GTA by name",
+        "note": "Named after the game, its places or its brands: GTA 6 / GTA VI, Vice City, Leonida, Rockstar, Take-Two tickers, Wanted, Wasted and Busted, Snapmatic.",
+        "pattern": "gta|grand th[eu]ft|vice ?city|leonida|rockstar|take[- ]?two|^ttwo$|^tt?wо$|wasted|busted|wanted|snapmatic|ifruit|lifeinvader|^vi$|⭐"
+      },
+      {
+        "id": "moment",
+        "label": "Stream moments",
+        "note": "Named after a meme from trailers and launch streams: the jet ski dog, Cool Dog, Skunk Ape, Bigfoot, jiggle physics, cheat codes.",
+        "pattern": "dog|jet ?ski|skunk ?ape|bigfoot|alien|jiggle|booty|feet|fish|bear|cowboy|shark|controller|phone meme|cheat|[↑↓←→]|peekhole|sniffer|bandana|furvert|hippo|flamingo|iguana|parrot|\\bape\\b|peaches"
+      },
+      {
+        "id": "play",
+        "label": "GTA plays",
+        "note": "Pitched as a product around the game: play-to-earn, prediction markets on streams, launchpads, clipping tools, trophy payouts.",
+        "pattern": "launch on gta|polygta|gta ?\\.? ?fun|vice club|quit your job|clipping|founder ?pad|prediction|play.?to.?earn|launchpad"
+      }
+    ],
+    "match_order": [
+      "play",
+      "coin",
+      "cast",
+      "gta",
+      "moment"
+    ],
+    "other_label": "Other TTWO pairs",
+    "other_note": "Launched against TTWO but not matched by a rule. Many still ride the GTA launch; the rules only sort names they can read.",
+    "family_aliases": {
+      "audacity": "dacity",
+      "audacitycoin": "dacity",
+      "dacitycoin": "dacity",
+      "apocrycoin": "apocry",
+      "buncoin": "bun"
+    },
+    "search_keywords": [
+      "GTA",
+      "GTA6",
+      "GTA VI",
+      "Grand Theft Auto",
+      "Vice City",
+      "Leonida",
+      "Rockstar Games",
+      "DacityCoin",
+      "AudaCity"
+    ],
+    "search_themes": [
+      "coin",
+      "cast",
+      "gta",
+      "play"
+    ],
+    "since": "2026-09-09",
+    "milestone": {
+      "at": "2026-11-18T11:00:00Z",
+      "label": "the 11:00 UTC unlock in New Zealand"
+    },
+    "events": [
+      {
+        "at": "2026-10-15T00:00:00Z",
+        "label": "Launch trailer (DacityCoin)",
+        "scale": "days"
+      },
+      {
+        "at": "2026-11-18T11:00:00Z",
+        "label": "Unlocks in New Zealand",
+        "scale": "hours"
+      },
+      {
+        "at": "2026-11-19T00:00:00Z",
+        "label": "UK midnight",
+        "scale": "hours"
+      },
+      {
+        "at": "2026-11-19T05:00:00Z",
+        "label": "US East midnight",
+        "scale": "hours"
+      },
+      {
+        "at": "2026-11-19T14:30:00Z",
+        "label": "Nasdaq opens",
+        "scale": "hours"
+      }
+    ],
+    "baselines": []
+  },
+  "copy": {
+    "title": "GTA VI Coin Watch",
+    "headline_pre": "Every coin launched for",
+    "headline": "GTA VI",
+    "about": "TTWO here is Take-Two Interactive stock tokenized by Backpack Securities on Solana. Since 9 Sep, Pump.fun's Custom Pairs let a memecoin launch against a stock token instead of SOL, so most GTA VI coins are bought with TTWO. Take-Two opened on Nasdaq at 14:30 UTC on 19 Nov.",
+    "themes_note": "It sorts by what a coin says it is named after; it does not check the game. DacityCoin is the only coin shown in an official trailer, and Rockstar has endorsed none of them.",
+    "disclaimer": "None of these coins is affiliated with Rockstar Games or Take-Two. Not financial advice."
+  }
+}

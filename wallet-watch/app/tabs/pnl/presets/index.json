@@ -1,0 +1,6 @@
+{
+  "default": "fomo-unipcs",
+  "presets": [
+    "fomo-unipcs"
+  ]
+}

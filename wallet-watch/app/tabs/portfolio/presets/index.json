@@ -1,0 +1,7 @@
+{
+  "default": "fomo-top5",
+  "presets": [
+    "fomo-top5",
+    "kol-top10"
+  ]
+}

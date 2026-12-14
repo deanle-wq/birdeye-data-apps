@@ -1,0 +1,26 @@
+{
+  "id": "solana",
+  "label": "Solana · USDC + Jupiter swap",
+  "inputs": {
+    "chain": "solana",
+    "cards": [
+      "heartbeat",
+      "market",
+      "transaction",
+      "account",
+      "account-batch",
+      "inventory",
+      "token",
+      "metadata-batch"
+    ],
+    "signature": "39FeSE4ykBAZiFsSJrhAKoqTszXF8fbTMZE1oEu5c91AuYq9t1vcg8wsXxYigdXNm22QAHCJ6oUG23Mnr4bKF5ao",
+    "account": "99wRz6QVMo8HbDQTrv4GrFEUPymiiZeXtzjs3JGVbFNs",
+    "token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "owner": "",
+    "days": 30
+  },
+  "display": {
+    "title": "Watch Solana execute.",
+    "note": "The original's case: one decoded swap transaction, its program account, USDC as the featured mint, and the transaction signer's token accounts. The owner is left empty, so it is the transaction's first signer, as in the original."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "pool-monitor",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Every pool of one token, with liquidity, 24h volume and price per pool, on Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

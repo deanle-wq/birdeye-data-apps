@@ -1,0 +1,10 @@
+{
+  "default": "b20",
+  "presets": [
+    "b20",
+    "otc",
+    "stonkfun",
+    "uselaunch",
+    "argus"
+  ]
+}

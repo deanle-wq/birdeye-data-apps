@@ -1,0 +1,9 @@
+{
+  "id": "cz",
+  "label": "$CZ · The Final Form Bull (BSC)",
+  "inputs": {
+    "address": "0x7a848a5a8169aa6a2f603d056a749f924f504444",
+    "chain": "bsc",
+    "range": "30D"
+  }
+}

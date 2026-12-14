@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-tracker",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Current holdings and net worth of one or more wallets, with Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fomo-unipcs",
+  "label": "FOMO #1 Unipcs, Solana wallet",
+  "inputs": {
+    "wallet": "2heJbC32Tpfcb3nbUb5ER61K11FGZVfVGtVnDm6LDogF",
+    "chains": [
+      "solana"
+    ],
+    "duration": "all",
+    "title": "Unipcs token PnL"
+  },
+  "display": {
+    "eyebrow": "FOMO PnL leaderboard · rank 1",
+    "lede": "Every token the leaderboard's top wallet traded on Solana, by total PnL."
+  }
+}

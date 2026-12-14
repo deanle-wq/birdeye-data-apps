@@ -1,0 +1,15 @@
+{
+  "name": "hyperliquid-market-terminal",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Liquidation map, position tape, top traders and wallet lookup for any Hyperliquid perps market, on Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

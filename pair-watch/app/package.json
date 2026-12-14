@@ -1,0 +1,16 @@
+{
+  "name": "pair-watch",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Every coin launched against one quote token on Solana, sorted into themes, with Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "save-snapshot": "node scripts/write-snapshot.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

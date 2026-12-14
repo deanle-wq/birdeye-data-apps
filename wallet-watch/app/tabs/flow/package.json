@@ -1,0 +1,15 @@
+{
+  "name": "wallet-flow",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Money in and out of one Solana wallet by hour and token, with a clock to one destination, from Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

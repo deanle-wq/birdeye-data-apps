@@ -1,0 +1,12 @@
+{
+  "id": "b20",
+  "label": "B20 on Base · BRIAN",
+  "inputs": {
+    "token": "0xB2000000000000000000007BF6D5cBb0E24cB301",
+    "chain": "base"
+  },
+  "display": {
+    "name": "Coinbase Man",
+    "note": "B20 is Base's native token standard (Beryl upgrade, live 2026-06-25). BRIAN held the deepest pools of the tradeable B20 set when the original terminal was built."
+  }
+}

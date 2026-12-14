@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2026 Birdeye Data
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Parts with their own licence
+
+- Geist and Geist Mono fonts (the fonts folders in the apps): SIL Open Font License 1.1,
+  Copyright 2026 The Geist Project Authors (https://github.com/vercel/geist-font).
+  The licence text is in OFL.txt next to the fonts.
+- Phosphor icons (hyperliquid-market-terminal, assets/icons/phosphor): MIT,
+  Copyright (c) 2020-2021 Phosphor Icons. Its LICENSE file is next to the icons.
+- Files under apps/*/source/ are copies of the original tools, kept for comparison.
+  Where a tool folder has its own LICENSE file, that file applies to it.
+
+Birdeye Data and the Birdeye logo are trademarks of Birdeye. This licence covers
+the code and documents, not the trademarks. Using the apps needs your own Birdeye
+Data API key, under Birdeye's terms of service.

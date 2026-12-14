@@ -1,0 +1,15 @@
+{
+  "name": "token-screener",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Tokens screened by market-cap tier and a quality gate on observable Birdeye Data activity; universe from Birdeye's token list or a launchpad's public list.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

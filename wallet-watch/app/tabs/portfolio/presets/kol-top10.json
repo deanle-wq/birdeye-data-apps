@@ -1,0 +1,53 @@
+{
+  "id": "kol-top10",
+  "label": "Solana KOLs, ten wallets",
+  "inputs": {
+    "title": "Solana KOL portfolios",
+    "wallets": [
+      {
+        "label": "Flames",
+        "address": "6aXFYXbFob1ZKAEDCcqZnX2vooA3TgEqDoy5dAQbeWoV"
+      },
+      {
+        "label": "trunoest",
+        "address": "ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT"
+      },
+      {
+        "label": "Kadenox",
+        "address": "B32QbbdDAyhvUQzjcaM5j6ZVKwjCxAwGH5Xgvb9SJqnC"
+      },
+      {
+        "label": "Megga",
+        "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU"
+      },
+      {
+        "label": "chester",
+        "address": "PMJA8UQDyWTFw2Smhyp9jGA6aTaP7jKHR7BPudrgyYN"
+      },
+      {
+        "label": "Tuults",
+        "address": "5T229oePmJGE5Cefys8jE9Jq8C7qfGNNWy3RVA7SmwEP"
+      },
+      {
+        "label": "Henn",
+        "address": "FRbUNvGxYNC1eFngpn7AD3f14aKKTJVC6zSMtvj2dyCS"
+      },
+      {
+        "label": "decu",
+        "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9"
+      },
+      {
+        "label": "matsu",
+        "address": "9f5ywdCDA4QhSktBomozpHmZfSLqS6J9VqCrRehYWh1p"
+      },
+      {
+        "label": "Putrick",
+        "address": "AVjEtg2ECYKXYeqdRQXvaaAZBjfTjYuSMTR4WLhKoeQN"
+      }
+    ]
+  },
+  "display": {
+    "eyebrow": "Solana KOL registry · 10 wallets",
+    "lede": "What ten active Solana KOL wallets hold now, added together and one by one."
+  }
+}

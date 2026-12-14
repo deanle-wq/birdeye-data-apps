@@ -1,0 +1,9 @@
+{
+  "id": "wif-wallet",
+  "label": "One WIF trader, PnL audit",
+  "view": "wallet",
+  "inputs": {
+    "wallet": "5g1mPDQMYUc7ic4DwaSGHkvgdykbFZsjiswR8eKfdn8E",
+    "token": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+  }
+}

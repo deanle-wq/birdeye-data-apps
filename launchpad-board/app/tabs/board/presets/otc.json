@@ -1,0 +1,15 @@
+{
+  "id": "otc",
+  "label": "OTC on Solana",
+  "inputs": {
+    "list": "public_list",
+    "chain": "solana",
+    "provider": "otc",
+    "max_tokens": 100
+  },
+  "display": {
+    "name": "OTC launchpad",
+    "unit": "OTC coins",
+    "note": "OTC (otcdesks.cash) coins route their creator fees into tokenised stocks, pre-IPO names or crypto baskets paid to holders. The coin list comes from OTC's public registry (top by volume and market cap, plus the newest launches); every market number comes from Birdeye. The type badge is OTC's reward category."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "default": "nvda-weekend",
+  "presets": [
+    "nvda-weekend"
+  ]
+}

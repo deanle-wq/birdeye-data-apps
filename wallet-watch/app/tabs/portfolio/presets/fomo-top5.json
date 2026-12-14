@@ -1,0 +1,33 @@
+{
+  "id": "fomo-top5",
+  "label": "FOMO leaderboard, ranks 1-5",
+  "inputs": {
+    "title": "FOMO top 5 portfolios",
+    "wallets": [
+      {
+        "label": "#1 Unipcs",
+        "address": "2heJbC32Tpfcb3nbUb5ER61K11FGZVfVGtVnDm6LDogF"
+      },
+      {
+        "label": "#2 DumbCrayonEater",
+        "address": "43nktK56Bfk3yJK9iqr3Kzyt9npgEB6sPYKAeoYMxeug"
+      },
+      {
+        "label": "#3 frank",
+        "address": "A5SEXYJY4jTEi6sjMLfZs5KAP8SVFvLDPDV67GgSSZSk"
+      },
+      {
+        "label": "#4 Ethermonk",
+        "address": "Gt6MM3JA2HeJRU7x6tp5yUBVZrTFeMscs6S5gg8BpRqd"
+      },
+      {
+        "label": "#5 change",
+        "address": "5ECuREzbvnxfrmo9cnvrcfKLgMJ7zd2ZP1C3XbPKbHhd"
+      }
+    ]
+  },
+  "display": {
+    "eyebrow": "FOMO PnL leaderboard · ranks 1-5",
+    "lede": "The Solana wallets the top five FOMO traders disclosed, valued now."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sol",
+  "label": "Solana (SOL)",
+  "inputs": {
+    "market": "SOL"
+  },
+  "display": {
+    "name": "Solana",
+    "market": "SOL / USD",
+    "description": "Real-time SOL perpetual futures intelligence on Hyperliquid",
+    "mark": "S",
+    "logo": "assets/logos/markets/sol.svg"
+  }
+}

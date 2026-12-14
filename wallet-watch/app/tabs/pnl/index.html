@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Realized and unrealized PnL per token for one wallet, from Birdeye Data.">
+    <title>Wallet Token PnL · Birdeye Data</title>
+    <link rel="icon" href="assets/logos/Birdeye_Data_Logomark_Light.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/tokens/tokens.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="https://birdeye.so/data-api" target="_blank" rel="noreferrer" aria-label="Birdeye Data">
+          <img src="assets/logos/Birdeye_Data_Horizontal_Light.svg" alt="birdeye data">
+        </a>
+        <div class="product-title">
+          <span>Wallet</span>
+          <strong>Token PnL</strong>
+        </div>
+        <div class="snapshot-state" id="pageState" role="status">Loading</div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Wallet PnL by token</p>
+          <h1 id="pageTitle">Wallet token PnL</h1>
+          <p class="intro-copy" id="pageLede">Realized and unrealized PnL for every token a wallet traded, from Birdeye Data.</p>
+        </div>
+        <div class="source-lockup" id="sourceLockup">
+          <span>Wallet</span><b id="lockWallet">–</b>
+          <span>Chains</span><b id="lockChains">–</b>
+          <span>Period</span><b id="lockPeriod">–</b>
+          <span>PnL and summary</span><b>Birdeye Data</b>
+        </div>
+      </section>
+
+      <section class="panel input-panel" aria-label="Wallet to analyse">
+        <form class="input-form" id="pnlForm" novalidate>
+          <div class="input-main">
+            <label class="text-field">
+              <span><b>Wallet</b> · one Solana address, or one 0x address for EVM chains</span>
+              <input id="walletInput" type="text" spellcheck="false" autocomplete="off" placeholder="Solana or 0x wallet address">
+            </label>
+            <fieldset class="chain-field" id="chainField">
+              <legend>Chains</legend>
+              <div class="chain-options" id="chainOptions"></div>
+            </fieldset>
+          </div>
+          <div class="input-side">
+            <label class="select-field">
+              <span>Preset</span>
+              <select id="presetSelect"></select>
+            </label>
+            <div class="input-pair">
+              <label class="select-field">
+                <span>Period</span>
+                <select id="durationSelect"></select>
+              </label>
+              <label class="text-field">
+                <span>Page title</span>
+                <input id="titleInput" type="text" maxlength="80" autocomplete="off" placeholder="Optional">
+              </label>
+            </div>
+            <div class="input-actions">
+              <button class="button primary" id="loadButton" type="submit">Load PnL</button>
+              <button class="button secondary" id="refreshButton" type="button">Refresh numbers</button>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <p class="form-note" id="formNote" role="status">One wallet at a time: of a pasted list, the first is read.</p>
+        </form>
+      </section>
+
+      <section class="panel coverage-panel" aria-labelledby="summaryTitle">
+        <div class="panel-head compact-head">
+          <div>
+            <h2 id="summaryTitle">Wallet PnL summary</h2>
+            <p id="summaryLine">Birdeye's wallet summary for the chosen period.</p>
+          </div>
+          <div class="endpoint-actions" aria-label="Endpoint documentation">
+            <a class="endpoint-link" href="https://data.birdeye.so/docs/data-api/wallet-networth-pnl/post-wallet-v2-pnl-details" target="_blank" rel="noreferrer">View PnL Endpoint</a>
+          </div>
+        </div>
+        <div class="metric-grid" id="metricGrid" aria-label="Wallet PnL summary">
+          <div class="metric-skeleton"></div><div class="metric-skeleton"></div><div class="metric-skeleton"></div><div class="metric-skeleton"></div>
+        </div>
+      </section>
+
+      <section class="panel tokens-panel" aria-labelledby="tokensTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="tokensTitle">PnL by token</h2>
+            <p id="tokensLine">Total PnL is realized plus unrealized.</p>
+          </div>
+          <div class="panel-tools">
+            <div class="chain-status" id="chainStatus" aria-live="polite"></div>
+            <div class="toolbar">
+              <label class="search-field">
+                <span>Search tokens</span>
+                <input id="searchInput" type="search" placeholder="Symbol, name or address" autocomplete="off">
+              </label>
+              <label class="select-field">
+                <span>Show</span>
+                <select id="filterSelect">
+                  <option value="all">All tokens</option>
+                  <option value="profit">In profit</option>
+                  <option value="loss">At a loss</option>
+                  <option value="held">Still held</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="tokenTable">
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" data-sort="symbol">Token</button></th>
+                <th scope="col" class="numeric"><button type="button" data-sort="value">Holding</button></th>
+                <th scope="col" class="numeric"><button type="button" data-sort="invested">Invested</button></th>
+                <th scope="col" class="numeric"><button type="button" data-sort="sold">Sold</button></th>
+                <th scope="col" class="numeric"><button type="button" data-sort="realized">Realized</button></th>
+                <th scope="col" class="numeric"><button type="button" data-sort="unrealized">Unrealized</button></th>
+                <th scope="col" class="numeric"><button type="button" data-sort="total">Total PnL</button></th>
+                <th scope="col" class="numeric"><button type="button" data-sort="trades">Trades</button></th>
+                <th scope="col" class="numeric"><button type="button" data-sort="last">Last trade</button></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="empty-state" id="tableEmpty" hidden>
+            <strong id="emptyTitle">No token PnL yet.</strong>
+            <span id="emptyText">Enter a wallet above.</span>
+          </div>
+        </div>
+        <div class="table-foot" id="tableFoot" hidden>
+          <span id="pageNote"></span>
+          <button class="button secondary" id="moreButton" type="button">Load next 100 tokens</button>
+        </div>
+      </section>
+
+      <details class="method-panel">
+        <summary>Method, coverage and limits</summary>
+        <div class="method-grid">
+          <div><span>Source</span><p>Birdeye's wallet PnL endpoint, 100 tokens per page, with the wallet summary it returns. Names and logos come from Birdeye's token metadata endpoint.</p></div>
+          <div><span>Method</span><p>Solana uses weighted average cost over positions opened in the period. EVM chains use net cash flow over all positions.</p></div>
+          <div><span>Totals</span><p>Total PnL is realized plus unrealized. With several chains, the summary adds each chain's Birdeye summary; win rate is wins over wins plus losses.</p></div>
+          <div><span>Limits</span><p>PnL is not tax-grade. Tokens without a PnL figure are left out. A chain that fails is marked, never counted as zero.</p></div>
+        </div>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <span>Wallet labels are the ones you typed or the preset's, not proof of who controls a wallet.</span>
+      <a href="https://data.birdeye.so/docs/getting-started" target="_blank" rel="noreferrer">Birdeye Data docs</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="access.js"></script>
+    <script src="inputs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

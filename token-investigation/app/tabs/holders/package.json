@@ -1,0 +1,15 @@
+{
+  "name": "token-investigation-holders",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Top 500 holders of any Solana token and the holder bubble map, clustered in rank rings, live from Birdeye Data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
